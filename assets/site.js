@@ -41,7 +41,7 @@
     fl.className = 'flight'; fl.setAttribute('aria-hidden', 'true');
     fl.innerHTML = `<i class="track"></i><i class="fill"></i><i class="planet"></i>
       <div class="landing">
-        <a class="bubble" href="mailto:jainshaurya19@gmail.com"><b>Landed on Planet Shaurya</b><span>Population: 1 · Say hi ↗</span></a>
+        <a class="bubble" href="mailto:jainshaurya19@gmail.com" tabindex="-1"><b>Landed on Planet Shaurya</b><span>Population: 1 · Say hi ↗</span></a>
         <svg class="astro" viewBox="0 0 80 100" aria-hidden="true">
           <path d="M14 34 V96" stroke="#000" stroke-width="2.5"/><path d="M14 34 L36 41 L14 48 Z" fill="#fb4903" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
           <rect x="20" y="40" width="40" height="32" rx="8" fill="#cfd8e3" stroke="#000" stroke-width="2"/>
@@ -58,6 +58,15 @@
       </div>`;
     root.classList.add('flying');
     document.body.append(fl); fl.append(rocket);
+    /* "Say hi": mailto does nothing without a mail app, so also copy the address and say so */
+    const bubble = fl.querySelector('.bubble'), hi = bubble.querySelector('span'), hiText = hi.textContent;
+    let hiTimer = 0;
+    bubble.addEventListener('click', () => {
+      const addr = 'jainshaurya19@gmail.com';
+      const done = () => { hi.textContent = 'Email copied ✓ ' + addr; bubble.classList.add('copied'); clearTimeout(hiTimer); hiTimer = setTimeout(() => { hi.textContent = hiText; bubble.classList.remove('copied'); }, 3200); };
+      const fallback = () => { const t = document.createElement('textarea'); t.value = addr; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(done, fallback); else fallback();
+    });
     const fill = fl.querySelector('.fill');
     let cur = 0, raf = 0;
     const target = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0; };
@@ -194,4 +203,19 @@
     }), { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach(s => spy.observe(s));
   }
+  /* Every other mailto link: a mail app may not exist, so also copy the address and show a toast */
+  let toast, toastTimer = 0;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a || a.classList.contains('bubble')) return;
+    const addr = a.getAttribute('href').slice(7).split('?')[0];
+    const show = () => {
+      if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast); }
+      toast.textContent = 'Email copied ✓ ' + addr; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    };
+    const fallback = () => { const t = document.createElement('textarea'); t.value = addr; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (err) {} t.remove(); show(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(show, fallback); else fallback();
+  });
+
 })();
