@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=31">
+<link rel="stylesheet" href="assets/site.css?v=36">
 </head>
 <body>
 
@@ -48,11 +48,29 @@
         <p class="label kicker">Delhi, India · Open to AI engineering roles</p>
         <h1 id="hero-title" class="display name">Shaurya <i>Jain</i></h1>
         <p class="role"><span class="sr-only">AI Engineer</span><span class="rot" aria-hidden="true"><i>AI Engineer</i></span></p>
-        <p class="sub">I build AI that shows its work: it cites its sources, checks what the model says before anyone sees it, and ships with the evals to prove it.</p>
-        <p class="cooking"><span class="q90" aria-hidden="true">✓</span><span>LLMs are always confident. <b>My job is making them correct.</b></span></p>
-        <div class="hero-ctas">
-          <a class="pill fill lg" href="#work">See the work ↘</a>
-          <a class="pill lg" href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="hero-row">
+          <figure class="stackmap" aria-label="3D map of my projects and the tools each one uses. Drag to spin.">
+            <figcaption><b>Stack map</b><span class="count"></span><span class="hint">drag to spin</span></figcaption>
+            <canvas></canvas>
+          </figure>
+          <div class="hero-mid">
+            <p class="sub">I build AI that shows its work: it cites its sources, checks what the model says before anyone sees it, and ships with the evals to prove it.</p>
+            <p class="cooking"><span class="q90" aria-hidden="true">✓</span><span>LLMs are always confident. <b>My job is making them correct.</b></span></p>
+            <div class="hero-ctas">
+              <a class="pill fill lg" href="#work">See the work ↘</a>
+              <a class="pill lg" href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+          <a class="sticker receipt" href="#proof">
+            <b>Receipt · #0001</b>
+            <span><i>Paper2Signal</i><em>MRR@5 0.97</em></span>
+            <span><i>AI Business Analyst</i><em>40/42 evals</em></span>
+            <span><i>Fake News Checker</i><em>96% acc</em></span>
+            <span><i>Veritas AI</i><em>3.71× faster</em></span>
+            <span><i>CurriculumGuard</i><em>on PyPI</em></span>
+            <span class="tot"><i>Status</i><em>✓ Checked</em></span>
+            <small>No vibes were used in these numbers</small>
+          </a>
         </div>
       </div>
       <svg class="rocket" viewBox="0 0 120 170" aria-hidden="true">
@@ -64,16 +82,6 @@
         <circle cx="60" cy="64" r="13" fill="#dceeff" stroke="#000" stroke-width="2.5"/><circle cx="55" cy="59" r="4" fill="#fff"/>
         <path d="M60 96 L60 124" stroke="#000" stroke-width="2.5"/>
       </svg>
-      <a class="sticker receipt" href="#proof">
-        <b>Receipt · #0001</b>
-        <span><i>Paper2Signal</i><em>MRR@5 0.97</em></span>
-        <span><i>AI Business Analyst</i><em>40/42 evals</em></span>
-        <span><i>Fake News Checker</i><em>96% acc</em></span>
-        <span><i>Veritas AI</i><em>3.71× faster</em></span>
-        <span><i>CurriculumGuard</i><em>on PyPI</em></span>
-        <span class="tot"><i>Status</i><em>✓ Checked</em></span>
-        <small>No vibes were used in these numbers</small>
-      </a>
     </section>
 
     <section class="statement wrap" aria-label="Approach">
@@ -351,12 +359,12 @@
     </div>
     <div class="kit-rows" aria-label="Tools">
       <div class="kit-row">
-        <div class="tool" style="--c:var(--ember)"><b>PyTorch</b><span>Training</span></div><div class="tool" style="--c:var(--sun)"><b>LangGraph</b><span>Agents</span></div><div class="tool" style="--c:var(--lavender)"><b>LangChain</b><span>Agents · RAG</span></div><div class="tool" style="--c:var(--mint)"><b>GRPO · TRL</b><span>RL fine-tuning</span></div><div class="tool" style="--c:var(--blue)"><b>Unsloth</b><span>LoRA / QLoRA</span></div><div class="tool" style="--c:var(--violet);--ink:#fff"><b>Hugging Face</b><span>Models</span></div><div class="tool" style="--c:var(--paper)"><b>FAISS</b><span>Vector search</span></div><div class="tool" style="--c:var(--ember)"><b>ChromaDB</b><span>Vector store</span></div><div class="tool" style="--c:var(--sun)"><b>Ollama</b><span>On-prem LLMs</span></div>
-        <div class="tool" style="--c:var(--ember)" aria-hidden="true"><b>PyTorch</b><span>Training</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><b>LangGraph</b><span>Agents</span></div><div class="tool" style="--c:var(--lavender)" aria-hidden="true"><b>LangChain</b><span>Agents · RAG</span></div><div class="tool" style="--c:var(--mint)" aria-hidden="true"><b>GRPO · TRL</b><span>RL fine-tuning</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><b>Unsloth</b><span>LoRA / QLoRA</span></div><div class="tool" style="--c:var(--violet);--ink:#fff" aria-hidden="true"><b>Hugging Face</b><span>Models</span></div><div class="tool" style="--c:var(--paper)" aria-hidden="true"><b>FAISS</b><span>Vector search</span></div><div class="tool" style="--c:var(--ember)" aria-hidden="true"><b>ChromaDB</b><span>Vector store</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><b>Ollama</b><span>On-prem LLMs</span></div>
+        <div class="tool" style="--c:var(--ember)"><i class="logos"><img src="assets/logos/pytorch.svg" alt=""></i><b>PyTorch</b><span>Training</span></div><div class="tool" style="--c:var(--sun)"><i class="logos"><img src="assets/logos/langgraph.svg" alt=""></i><b>LangGraph</b><span>Agents</span></div><div class="tool" style="--c:var(--lavender)"><i class="logos"><img src="assets/logos/langchain.svg" alt=""></i><b>LangChain</b><span>Agents · RAG</span></div><div class="tool" style="--c:var(--mint)"><i class="logos"><img src="assets/logos/huggingface.svg" alt=""></i><b>GRPO · TRL</b><span>RL fine-tuning</span></div><div class="tool" style="--c:var(--blue)"><i class="logos"><img src="assets/logos/unsloth.png" alt=""></i><b>Unsloth</b><span>LoRA / QLoRA</span></div><div class="tool" style="--c:var(--violet);--ink:#fff"><i class="logos"><img src="assets/logos/huggingface.svg" alt=""></i><b>Hugging Face</b><span>Models</span></div><div class="tool" style="--c:var(--paper)"><i class="logos"><img src="assets/logos/meta.svg" alt=""></i><b>FAISS</b><span>Vector search</span></div><div class="tool" style="--c:var(--ember)"><i class="logos"><img src="assets/logos/chromadb.svg" alt=""></i><b>ChromaDB</b><span>Vector store</span></div><div class="tool" style="--c:var(--sun)"><i class="logos"><img src="assets/logos/ollama.svg" alt=""></i><b>Ollama</b><span>On-prem LLMs</span></div>
+        <div class="tool" style="--c:var(--ember)" aria-hidden="true"><i class="logos"><img src="assets/logos/pytorch.svg" alt=""></i><b>PyTorch</b><span>Training</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><i class="logos"><img src="assets/logos/langgraph.svg" alt=""></i><b>LangGraph</b><span>Agents</span></div><div class="tool" style="--c:var(--lavender)" aria-hidden="true"><i class="logos"><img src="assets/logos/langchain.svg" alt=""></i><b>LangChain</b><span>Agents · RAG</span></div><div class="tool" style="--c:var(--mint)" aria-hidden="true"><i class="logos"><img src="assets/logos/huggingface.svg" alt=""></i><b>GRPO · TRL</b><span>RL fine-tuning</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><i class="logos"><img src="assets/logos/unsloth.png" alt=""></i><b>Unsloth</b><span>LoRA / QLoRA</span></div><div class="tool" style="--c:var(--violet);--ink:#fff" aria-hidden="true"><i class="logos"><img src="assets/logos/huggingface.svg" alt=""></i><b>Hugging Face</b><span>Models</span></div><div class="tool" style="--c:var(--paper)" aria-hidden="true"><i class="logos"><img src="assets/logos/meta.svg" alt=""></i><b>FAISS</b><span>Vector search</span></div><div class="tool" style="--c:var(--ember)" aria-hidden="true"><i class="logos"><img src="assets/logos/chromadb.svg" alt=""></i><b>ChromaDB</b><span>Vector store</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><i class="logos"><img src="assets/logos/ollama.svg" alt=""></i><b>Ollama</b><span>On-prem LLMs</span></div>
       </div>
       <div class="kit-row rev">
-        <div class="tool" style="--c:var(--mint)"><b>FastAPI</b><span>APIs</span></div><div class="tool" style="--c:var(--paper)"><b>Celery · Redis</b><span>Job queues</span></div><div class="tool" style="--c:var(--blue)"><b>PostgreSQL</b><span>Data</span></div><div class="tool" style="--c:var(--lavender)"><b>Docker</b><span>Shipping</span></div><div class="tool" style="--c:var(--sun)"><b>Next.js · React</b><span>Frontends</span></div><div class="tool" style="--c:var(--ember)"><b>MLflow · DVC</b><span>Experiments</span></div><div class="tool" style="--c:var(--violet);--ink:#fff"><b>XLM-RoBERTa</b><span>Multilingual NLP</span></div><div class="tool" style="--c:var(--mint)"><b>PyPI</b><span>Packaging</span></div><div class="tool" style="--c:var(--blue)"><b>WhatsApp API</b><span>Deployment</span></div>
-        <div class="tool" style="--c:var(--mint)" aria-hidden="true"><b>FastAPI</b><span>APIs</span></div><div class="tool" style="--c:var(--paper)" aria-hidden="true"><b>Celery · Redis</b><span>Job queues</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><b>PostgreSQL</b><span>Data</span></div><div class="tool" style="--c:var(--lavender)" aria-hidden="true"><b>Docker</b><span>Shipping</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><b>Next.js · React</b><span>Frontends</span></div><div class="tool" style="--c:var(--ember)" aria-hidden="true"><b>MLflow · DVC</b><span>Experiments</span></div><div class="tool" style="--c:var(--violet);--ink:#fff" aria-hidden="true"><b>XLM-RoBERTa</b><span>Multilingual NLP</span></div><div class="tool" style="--c:var(--mint)" aria-hidden="true"><b>PyPI</b><span>Packaging</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><b>WhatsApp API</b><span>Deployment</span></div>
+        <div class="tool" style="--c:var(--mint)"><i class="logos"><img src="assets/logos/fastapi.svg" alt=""></i><b>FastAPI</b><span>APIs</span></div><div class="tool" style="--c:var(--paper)"><i class="logos"><img src="assets/logos/celery.svg" alt=""><img src="assets/logos/redis.svg" alt=""></i><b>Celery · Redis</b><span>Job queues</span></div><div class="tool" style="--c:var(--blue)"><i class="logos"><img src="assets/logos/postgresql.svg" alt=""></i><b>PostgreSQL</b><span>Data</span></div><div class="tool" style="--c:var(--lavender)"><i class="logos"><img src="assets/logos/docker.svg" alt=""></i><b>Docker</b><span>Shipping</span></div><div class="tool" style="--c:var(--sun)"><i class="logos"><img src="assets/logos/nextdotjs.svg" alt=""><img src="assets/logos/react.svg" alt=""></i><b>Next.js · React</b><span>Frontends</span></div><div class="tool" style="--c:var(--ember)"><i class="logos"><img src="assets/logos/mlflow.svg" alt=""><img src="assets/logos/dvc.svg" alt=""></i><b>MLflow · DVC</b><span>Experiments</span></div><div class="tool" style="--c:var(--violet);--ink:#fff"><i class="logos"><img src="assets/logos/meta.svg" alt=""></i><b>XLM-RoBERTa</b><span>Multilingual NLP</span></div><div class="tool" style="--c:var(--mint)"><i class="logos"><img src="assets/logos/pypi.svg" alt=""></i><b>PyPI</b><span>Packaging</span></div><div class="tool" style="--c:var(--blue)"><i class="logos"><img src="assets/logos/whatsapp.svg" alt=""></i><b>WhatsApp API</b><span>Deployment</span></div>
+        <div class="tool" style="--c:var(--mint)" aria-hidden="true"><i class="logos"><img src="assets/logos/fastapi.svg" alt=""></i><b>FastAPI</b><span>APIs</span></div><div class="tool" style="--c:var(--paper)" aria-hidden="true"><i class="logos"><img src="assets/logos/celery.svg" alt=""><img src="assets/logos/redis.svg" alt=""></i><b>Celery · Redis</b><span>Job queues</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><i class="logos"><img src="assets/logos/postgresql.svg" alt=""></i><b>PostgreSQL</b><span>Data</span></div><div class="tool" style="--c:var(--lavender)" aria-hidden="true"><i class="logos"><img src="assets/logos/docker.svg" alt=""></i><b>Docker</b><span>Shipping</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><i class="logos"><img src="assets/logos/nextdotjs.svg" alt=""><img src="assets/logos/react.svg" alt=""></i><b>Next.js · React</b><span>Frontends</span></div><div class="tool" style="--c:var(--ember)" aria-hidden="true"><i class="logos"><img src="assets/logos/mlflow.svg" alt=""><img src="assets/logos/dvc.svg" alt=""></i><b>MLflow · DVC</b><span>Experiments</span></div><div class="tool" style="--c:var(--violet);--ink:#fff" aria-hidden="true"><i class="logos"><img src="assets/logos/meta.svg" alt=""></i><b>XLM-RoBERTa</b><span>Multilingual NLP</span></div><div class="tool" style="--c:var(--mint)" aria-hidden="true"><i class="logos"><img src="assets/logos/pypi.svg" alt=""></i><b>PyPI</b><span>Packaging</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><i class="logos"><img src="assets/logos/whatsapp.svg" alt=""></i><b>WhatsApp API</b><span>Deployment</span></div>
       </div>
     </div>
   </section>
@@ -408,7 +416,8 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=31" defer></script>
-<script src="assets/demos.js?v=31" defer></script>
+<script src="assets/site.js?v=36" defer></script>
+<script src="assets/demos.js?v=36" defer></script>
+<script src="assets/stackmap.js?v=36" defer></script>
 </body>
 </html>
