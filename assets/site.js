@@ -16,18 +16,22 @@
   addEventListener('resize', fit);
   document.fonts && document.fonts.ready.then(fit);
 
-  /* Hero: the last line of the headline cycles, blurring out and back in */
-  const rot = $('.hero .rot i');
-  if (rot && !reduceMotion) {
-    const lines = ['AI Engineer', 'Forward Deployed Engineer', 'Data Scientist'];
-    const colors = ['var(--sun)', 'var(--mint)', 'var(--lavender)'];
+  /* Rotating words (hero roles, statement headline): blur out, swap, blur back in */
+  const ROT = {
+    hero: { lines: ['AI Engineer', 'Forward Deployed Engineer', 'Data Scientist'], colors: ['var(--sun)', 'var(--mint)', 'var(--lavender)'] }
+  };
+  if (!reduceMotion) $$('.rot').forEach((box, n) => {
+    const rot = box.querySelector('i'); if (!rot) return;
+    const cfg = box.dataset.lines
+      ? { lines: box.dataset.lines.split('|'), colors: (box.dataset.colors || '').split('|') }
+      : ROT.hero;
     let k = 0;
-    setInterval(() => {
+    setTimeout(() => setInterval(() => {
       if (document.hidden) return;
       rot.classList.add('out');
-      setTimeout(() => { k = (k + 1) % lines.length; rot.textContent = lines[k]; rot.parentElement.style.setProperty('--rc', colors[k]); rot.classList.remove('out'); }, 400);
-    }, 2800);
-  }
+      setTimeout(() => { k = (k + 1) % cfg.lines.length; rot.textContent = cfg.lines[k]; if (cfg.colors[k]) box.style.setProperty('--rc', cfg.colors[k]); rot.classList.remove('out'); }, 400);
+    }, 2800), n * 1400);
+  });
 
   /* Rocket: a scroll-progress track down the right edge. The rocket descends toward a planet
      as you read, eased so it glides; the flame grows with scroll speed. */
