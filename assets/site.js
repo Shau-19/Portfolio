@@ -35,7 +35,24 @@
   if (rocket) {
     const fl = document.createElement('div');
     fl.className = 'flight'; fl.setAttribute('aria-hidden', 'true');
-    fl.innerHTML = '<i class="track"></i><i class="fill"></i><i class="planet"></i>';
+    fl.innerHTML = `<i class="track"></i><i class="fill"></i><i class="planet"></i>
+      <div class="landing">
+        <a class="bubble" href="mailto:jainshaurya19@gmail.com"><b>Landed on Planet Shaurya</b><span>Population: 1 · Say hi ↗</span></a>
+        <svg class="astro" viewBox="0 0 80 100" aria-hidden="true">
+          <path d="M14 34 V96" stroke="#000" stroke-width="2.5"/><path d="M14 34 L36 41 L14 48 Z" fill="#fb4903" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="20" y="40" width="40" height="32" rx="8" fill="#cfd8e3" stroke="#000" stroke-width="2"/>
+          <rect x="27" y="70" width="11" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="2"/><rect x="42" y="70" width="11" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="2"/>
+          <rect x="25" y="86" width="14" height="8" rx="3" fill="#5c4ade" stroke="#000" stroke-width="2"/><rect x="41" y="86" width="14" height="8" rx="3" fill="#5c4ade" stroke="#000" stroke-width="2"/>
+          <rect x="24" y="42" width="32" height="34" rx="10" fill="#fff" stroke="#000" stroke-width="2"/>
+          <rect x="33" y="52" width="14" height="9" rx="2" fill="#ffd731" stroke="#000" stroke-width="1.5"/>
+          <rect x="12" y="46" width="12" height="22" rx="6" fill="#fff" stroke="#000" stroke-width="2"/>
+          <g class="wave"><rect x="55" y="24" width="12" height="26" rx="6" fill="#fff" stroke="#000" stroke-width="2"/></g>
+          <circle cx="40" cy="28" r="18" fill="#fff" stroke="#000" stroke-width="2"/>
+          <rect x="27" y="19" width="26" height="17" rx="8.5" fill="#5c4ade" stroke="#000" stroke-width="2"/>
+          <ellipse cx="34" cy="24" rx="3.5" ry="2" fill="#dceeff"/>
+        </svg>
+      </div>`;
+    root.classList.add('flying');
     document.body.append(fl); fl.append(rocket);
     const fill = fl.querySelector('.fill');
     let cur = 0, raf = 0;

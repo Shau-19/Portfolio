@@ -91,11 +91,25 @@
   .flight { position: fixed; right: clamp(6px, 1.6vw, 28px); top: 112px; bottom: 26px; width: 36px; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
   .flight.on { opacity: 1; }
   .flight .track, .flight .fill { position: absolute; left: 50%; top: 0; bottom: 14px; width: 0; }
-  .flight .track { border-left: 2px dotted var(--violet); opacity: .45; }
-  .flight .fill { border-left: 2px solid var(--ember); transform-origin: top; transform: scaleY(0); }
+  .flight .track { border-left: 2px dotted var(--violet); opacity: .35; }
+  .flight .fill { border-left: 2px dotted var(--ember); opacity: .6; transform-origin: top; transform: scaleY(0); }
   .flight .planet { position: absolute; left: 50%; bottom: 0; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--sun); border: 1.5px solid var(--carbon); box-shadow: inset -4px -3px 0 rgba(0,0,0,.12); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
   .flight .planet::after { content: ""; position: absolute; left: -7px; right: -7px; top: 6px; height: 4px; border: 1.5px solid var(--carbon); border-radius: 50%; transform: rotate(-18deg); }
-  .flight.landed .planet { transform: scale(1.35); }
+  .flight.landed .planet { transform: scale(1.5); }
+  .flight .rocket { transition: opacity .35s ease; }
+  .flight.landed .rocket { opacity: 0; }
+  /* Landing: an astronaut pops up beside the planet once you reach the very bottom */
+  html.flying body { padding-bottom: 150px; }
+  .landing { position: absolute; right: calc(100% - 4px); bottom: -4px; display: flex; align-items: flex-end; gap: 4px; opacity: 0; transform: translateY(18px) scale(.85); transform-origin: bottom right; transition: opacity .35s ease, transform .7s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
+  .flight.landed .landing { opacity: 1; transform: none; pointer-events: auto; }
+  .astro { width: 66px; flex: none; animation: floaty 3.2s ease-in-out infinite; }
+  .astro .wave { transform-origin: 60px 48px; transform-box: view-box; animation: wave .9s ease-in-out infinite alternate; }
+  .bubble { margin-bottom: 46px; background: var(--paper); color: var(--carbon); border: 1px solid var(--carbon); border-radius: 18px 18px 4px 18px; padding: 10px 14px; white-space: nowrap; text-decoration: none; display: grid; gap: 4px; }
+  .bubble b { font: 400 19px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+  .bubble span { font: 600 12px/1.2 var(--sans); opacity: .75; }
+  .bubble:hover { background: var(--sun); }
+  @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+  @keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
   .flight .rocket { display: block; position: absolute; left: 50%; top: 0; width: 32px; will-change: transform; }
   .rocket .boost { transform-origin: 60px 124px; transform: scaleY(var(--boost, .8)); transition: transform .25s ease; }
   .rocket .flame { transform-origin: 60px 124px; animation: flick .18s ease-in-out infinite alternate; }
@@ -112,7 +126,7 @@
   @keyframes bob { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(calc(var(--r) + 2deg)) translateY(-10px); } }
   @keyframes flick { from { transform: scaleY(1); } to { transform: scaleY(1.18); } }
   @media (max-width: 1100px) { .receipt { position: relative; right: auto; bottom: auto; margin: 0 auto 48px; } .hero { display: block; } .hero-inner { padding-bottom: 36px; } }
-  @media (prefers-reduced-motion: reduce) { .sticker, .rocket .flame { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .sticker, .rocket .flame, .astro, .astro .wave { animation: none; } }
   .hero .cooking { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 20px 8px 10px; background: var(--paper); border: 1px solid var(--carbon); border-radius: 1600px; font: 500 16px/1.35 var(--sans); text-align: left; max-width: min(100%, 720px); text-wrap: pretty; }
   .hero .cooking b { font-weight: 700; }
   .hero .cooking i { display: block; margin-top: 2px; font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: .02em; opacity: .75; }
@@ -291,6 +305,7 @@
     .hero .cooking { font-size: 13px; border-radius: 22px; }
     .flight { top: 96px; width: 22px; }
     .flight .rocket { width: 20px; }
+    .astro { width: 46px; } .bubble { margin-bottom: 40px; padding: 8px 11px; } .bubble b { font-size: 16px; } html.flying body { padding-bottom: 128px; }
     .feature h3, .job h3 { font-size: 17vw; }
     .art { min-height: 0; }
     .foot .panel { grid-template-columns: 1fr; }
