@@ -302,7 +302,10 @@
   .foot { display: grid; grid-template-columns: 1fr 1fr 2.2fr; gap: var(--gap); margin: 0 var(--gap); }
   .soc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); grid-column: span 2; }
   .soc a { background: var(--paper); border-radius: var(--r-panel); min-height: 170px; display: grid; place-items: center; font: 400 clamp(26px, 2.6vw, 40px)/1 var(--display); text-transform: uppercase; transition: background-color .2s, transform .3s cubic-bezier(.3,1.6,.5,1); }
-  .soc a:hover { background: var(--sun); transform: rotate(-3deg); }
+  .soc a:hover { background: var(--h, var(--sun)); transform: rotate(-3deg); }
+  .soc a { display: flex; align-items: center; justify-content: center; gap: .4em; }
+  .soc .ico { width: .9em; height: .9em; flex: none; fill: currentColor; }
+  .soc .ico.line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
   .foot .panel { margin: 0; padding: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1fr auto; gap: 24px; }
   .foot h2 { font-size: clamp(44px, 4.6vw, 76px); }
   .foot nav { display: flex; flex-direction: column; gap: 2px; text-align: right; }
