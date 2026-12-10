@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaurya Jain — AI Engineer</title>
+<meta name="description" content="Shaurya Jain, AI engineer building AI that shows its work. Agentic LLM systems, RL fine-tuning and evaluation. Internships at Signzy and Tata Electronics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=27">
+</head>
+<body>
+
+<div class="strip" aria-label="Open to AI engineering roles">
+  <div class="strip-track" aria-hidden="true">
+    <span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span>
+    <span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="bar">
+    <a href="#top" class="logo" aria-label="Shaurya Jain, home">SJ</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="pill" href="#work">Work</a>
+      <a class="pill" href="#experience">Experience</a>
+      <a class="pill" href="#proof">Proof</a>
+      <a class="pill" href="#toolkit">Toolkit</a>
+      <a class="pill" href="#contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <button class="plus" type="button" aria-label="Open menu" aria-expanded="false">+</button>
+      <a class="pill fill" href="resume.html">Résumé</a>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="#work">Work</a><a href="#experience">Experience</a><a href="#proof">Proof</a><a href="#writing">Writing</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <!-- ============ HERO + STATEMENT (sky panel) ============ -->
+  <div class="panel sky">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="hero-inner wrap">
+        <h1 id="hero-title" class="display"><span class="l1">AI that shows</span> <span class="rot" aria-hidden="true"><i>its work.</i></span><span class="sr-only">its work.</span></h1>
+        <p class="hello">I’m Shaurya Jain<em>.</em></p>
+        <p class="sub">Every system I build cites its sources, checks what the model says before anyone sees it, and ships with the evals to prove it.</p>
+        <p class="cooking"><span class="q90" aria-hidden="true">✓</span><span>LLMs are always confident. <b>My job is making them correct.</b></span></p>
+        <div class="hero-ctas">
+          <a class="pill fill lg" href="#work">See the work ↘</a>
+          <a class="pill lg" href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <svg class="rocket" viewBox="0 0 120 170" aria-hidden="true">
+        <g class="boost"><g class="flame"><path d="M46 124 Q60 170 74 124 Z" fill="#ffd731" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M53 124 Q60 150 67 124 Z" fill="#fb4903"/></g></g>
+        <path d="M40 88 L18 122 L22 134 L44 122 Z" fill="#5c4ade" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80 88 L102 122 L98 134 L76 122 Z" fill="#5c4ade" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M60 6 C86 30 90 76 80 124 L40 124 C30 76 34 30 60 6 Z" fill="#fb4903" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M45 34 Q60 26 75 34" fill="none" stroke="#000" stroke-width="2.5"/>
+        <circle cx="60" cy="64" r="13" fill="#dceeff" stroke="#000" stroke-width="2.5"/><circle cx="55" cy="59" r="4" fill="#fff"/>
+        <path d="M60 96 L60 124" stroke="#000" stroke-width="2.5"/>
+      </svg>
+      <a class="sticker receipt" href="#proof">
+        <b>Receipt · #0001</b>
+        <span><i>Paper2Signal</i><em>MRR@5 0.97</em></span>
+        <span><i>AI Business Analyst</i><em>40/42 evals</em></span>
+        <span><i>Fake News Checker</i><em>96% acc</em></span>
+        <span><i>Veritas AI</i><em>3.71× faster</em></span>
+        <span><i>CurriculumGuard</i><em>on PyPI</em></span>
+        <span class="tot"><i>Status</i><em>✓ Checked</em></span>
+        <small>No vibes were used in these numbers</small>
+      </a>
+    </section>
+
+    <section class="statement wrap" aria-label="Approach">
+      <h2 class="display"><span class="scrub" data-scrub>Every output,</span><br><i class="scrub" data-scrub>checked.</i></h2>
+      <a class="checks" href="#proof" aria-label="40 of 42 eval checks pass. See the receipts.">
+        <span class="grid" aria-hidden="true"></span>
+        <span class="txt"><span class="label">40 / 42 eval checks pass</span><b>See the receipts</b></span>
+      </a>
+    </section>
+  </div>
+
+  <!-- ============ WORK ============ -->
+  <section class="panel paper" id="work" aria-label="Projects">
+    <div class="wrap work">
+      <p class="epi reveal">“Do. Or do not. There is no try.”<span>— Yoda, who never had to write an except block</span></p>
+
+      <!-- 01 Paper2Signal -->
+      <article class="feature" id="paper2signal" style="--c:var(--lavender)">
+        <div class="copy reveal">
+          <div class="kicker"><b>1</b><span class="label">Multi-agent · Research tooling</span></div>
+          <h3 class="display"><a href="https://github.com/Shau-19/Paper2Signal" target="_blank" rel="noopener">Paper2<br><i>Signal</i></a></h3>
+          <p class="lede">A production-readiness radar for AI research. Four agents read new ArXiv papers, score how shippable each method is, predict hype with a GRPO-tuned model, and surface hidden gems before they trend.</p>
+          <div class="chips"><span class="chip"><b>4</b> agents in LangGraph</span><span class="chip"><b>0.97</b> MRR@5 retrieval</span><span class="chip"><b>1.5B</b> GRPO hype model</span></div>
+          <ul class="points">
+            <li>GRPO instead of SFT: supervised training collapsed every hype score to a hedged 5–6.</li>
+            <li>Hybrid retrieval: BM25 + embeddings, fused and cross-encoder reranked.</li>
+            <li>Nothing is stored or shown until it passes schema, range and grounding checks.</li>
+          </ul>
+          <div class="actions"><a class="pill fill" href="work/paper2signal.html">Case study →</a><a class="pill" href="https://github.com/Shau-19/Paper2Signal" target="_blank" rel="noopener">Repository ↗</a></div>
+        </div>
+        <div class="art reveal">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 140 C 160 40, 300 300, 660 120"/></svg>
+          <div class="media" data-demo="paper2signal" data-start="2" data-title="paper2signal · research app" data-video="media/paper2signal.mp4"></div>
+        </div>
+      </article>
+
+      <!-- 02 Analyst -->
+      <article class="feature flip" id="analyst" style="--c:var(--mint)">
+        <div class="copy reveal">
+          <div class="kicker"><b>2</b><span class="label">NL → SQL + RAG · Multilingual</span></div>
+          <h3 class="display"><a href="https://github.com/Shau-19/ai-business-analyst" target="_blank" rel="noopener">AI Business <i>Analyst</i></a></h3>
+          <p class="lede">Ask a business question in any of nine languages. A router decides whether the answer lives in the database, the documents, or both — and refuses when it lives in neither.</p>
+          <div class="chips"><span class="chip"><b>95.2%</b> eval suite</span><span class="chip"><b>100%</b> SQL correctness</span><span class="chip"><b>100%</b> refusals</span><span class="chip"><b>87%</b> routing</span></div>
+          <ul class="points">
+            <li>Generated SQL is executed and diffed against independently computed answers.</li>
+            <li>A dual-threshold rerank guard refuses instead of hallucinating.</li>
+            <li>Same agents on SQLite, PostgreSQL or MySQL.</li>
+          </ul>
+          <div class="actions"><a class="pill fill" href="work/analyst.html">Case study →</a><a class="pill" href="https://github.com/Shau-19/ai-business-analyst" target="_blank" rel="noopener">Repository ↗</a></div>
+        </div>
+        <div class="art reveal">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M660 80 C 420 200, 260 -20, -60 240"/></svg>
+          <div class="media" data-demo="analyst" data-title="ai-business-analyst · chat" data-video="media/analyst.mp4"></div>
+        </div>
+      </article>
+
+      <!-- 03 Veritas -->
+      <article class="feature" id="veritas" style="--c:var(--blue)">
+        <div class="copy reveal">
+          <div class="kicker"><b>3</b><span class="label">Fine-tuning platform · LLMOps</span></div>
+          <h3 class="display"><a href="https://github.com/Shau-19/Veritas-AI" target="_blank" rel="noopener">Veritas <i>AI</i></a></h3>
+          <p class="lede">From raw data to a hosted fine-tuned model — curate, train, evaluate, host — for someone who has never fine-tuned anything. It picks the LoRA / QLoRA settings for them.</p>
+          <div class="chips"><span class="chip"><b>98.7%</b> dataset quality</span><span class="chip"><b>1.7%</b> near-duplicates</span><span class="chip"><b>3.71×</b> faster grading</span></div>
+          <ul class="points">
+            <li>FastAPI gateway; GPU jobs isolated on Celery + Redis workers.</li>
+            <li>Live training telemetry streamed to a Next.js UI over SSE.</li>
+            <li>Worker callbacks verified with HMAC signatures.</li>
+          </ul>
+          <p class="note">Colab training path validated end to end; RunPod and local backends built, not yet run on live GPUs.</p>
+          <div class="actions"><a class="pill fill" href="work/veritas.html">Case study →</a><a class="pill" href="https://github.com/Shau-19/Veritas-AI" target="_blank" rel="noopener">Repository ↗</a></div>
+        </div>
+        <div class="art reveal">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 60 C 200 200, 360 0, 660 200"/></svg>
+          <div class="media" data-demo="veritas" data-title="veritas · new fine-tune" data-video="media/veritas.mp4"></div>
+        </div>
+      </article>
+
+      <!-- 04 Fact check -->
+      <article class="feature flip" id="factcheck" style="--c:var(--ember)">
+        <div class="copy reveal">
+          <div class="kicker"><b>4</b><span class="label">Misinformation · Deployed on WhatsApp</span></div>
+          <h3 class="display"><a href="https://github.com/Shau-19/Whatsapp_Fake_News_Checker" target="_blank" rel="noopener">Fake News <i>Checker</i></a></h3>
+          <p class="lede">Forward a claim on WhatsApp and get a verdict with sources — instantly when the model is sure, with web evidence and NLI reasoning when it isn’t.</p>
+          <div class="chips"><span class="chip"><b>142K</b> training rows</span><span class="chip"><b>96.03%</b> val. accuracy</span><span class="chip"><b>&lt;1 s</b> fast path</span></div>
+          <ul class="points">
+            <li>One multilingual model replaced a brittle language-detect + two-model ensemble.</li>
+            <li>A confidence router decides when the web actually needs checking.</li>
+            <li>Evidence passes an NLI contradiction check before the reply is written.</li>
+          </ul>
+          <div class="actions"><a class="pill fill" href="work/factcheck.html">Case study →</a><a class="pill" href="https://github.com/Shau-19/Whatsapp_Fake_News_Checker" target="_blank" rel="noopener">Repository ↗</a></div>
+        </div>
+        <div class="art reveal">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M660 220 C 380 40, 220 280, -60 100"/></svg>
+          <div class="media" data-demo="factcheck" data-title="WhatsApp · fact check" data-video="media/factcheck.mp4"></div>
+        </div>
+      </article>
+
+      <!-- 05 CurriculumGuard -->
+      <article class="feature" id="curriculum" style="--c:var(--sun)">
+        <div class="copy reveal">
+          <div class="kicker"><b>5</b><span class="label">ML infrastructure · On PyPI</span></div>
+          <h3 class="display"><a href="https://github.com/Shau-19/CurriculumGuard" target="_blank" rel="noopener">Curriculum<br><i>Guard</i></a></h3>
+          <p class="lede">An optimizer for data. It adapts which samples a PyTorch model sees during training from live learning dynamics — and rolls back when training starts to destabilise.</p>
+          <div class="chips"><span class="chip"><b>pip</b> install curriculumguard</span><span class="chip"><b>1</b> new line in your loop</span></div>
+          <ul class="points">
+            <li>Built for noisy, imbalanced, web-scraped datasets.</li>
+            <li>Works inside the loop — no restarts, no trial explosion.</li>
+            <li>Stability first: rollback guards over aggressive re-weighting.</li>
+          </ul>
+          <div class="actions"><a class="pill fill" href="work/curriculumguard.html">Case study →</a><a class="pill" href="https://github.com/Shau-19/CurriculumGuard" target="_blank" rel="noopener">Repository ↗</a><a class="pill" href="https://pypi.org/project/curriculumguard/" target="_blank" rel="noopener">PyPI ↗</a></div>
+        </div>
+        <div class="art reveal">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 200 C 140 20, 380 260, 660 60"/></svg>
+          <div class="media" data-demo="curriculum" data-title="train.py · FashionMNIST, 35% noise"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section class="panel paper ways" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title" class="say reveal">Agents, retrieval, fine-tuning and evals — built to hold up outside the notebook.</h2>
+      <div class="hero-ctas reveal">
+        <a class="pill lg" href="https://github.com/Shau-19" target="_blank" rel="noopener">All repositories ↗</a>
+        <a class="pill lg" href="#experience">Where I’ve shipped</a>
+      </div>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail">
+        <article class="way" style="--c:var(--lavender)">
+          <h3 class="display">One agent, <i>one job</i></h3>
+          <svg class="mini" viewBox="0 0 300 120" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><rect x="8" y="44" width="70" height="32" rx="10" fill="#fff"/><path d="M78 60 C110 60 110 18 140 18 M78 60 H140 M78 60 C110 60 110 102 140 102" stroke-dasharray="5 5"/><rect x="140" y="4" width="92" height="28" rx="10" fill="#fff"/><rect x="140" y="46" width="92" height="28" rx="10" fill="#fff"/><rect x="140" y="88" width="92" height="28" rx="10" fill="#000"/><path d="M232 18 H262 V102 H232 M262 60 H292"/></svg>
+          <p>A single prompt asked to classify, score and explain gives uncalibrated answers. Split the work, type the state between steps.</p>
+          <div class="ev"><span><b>Paper2Signal</b> — four agents, typed LangGraph state.</span><span><b>Analyst</b> — separate SQL, document and investigator agents.</span></div>
+        </article>
+        <article class="way" style="--c:var(--ember)">
+          <h3 class="display">Guard every <i>output</i></h3>
+          <svg class="mini" viewBox="0 0 300 120" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><rect x="8" y="44" width="70" height="32" rx="10" fill="#fff"/><path d="M78 60 H118" stroke-dasharray="5 5"/><path d="M118 30 L150 20 L182 30 V64 C182 86 150 100 150 100 C150 100 118 86 118 64 Z" fill="#fff"/><path d="M137 60 L147 70 L166 48" stroke-width="3"/><path d="M182 60 H222" stroke-dasharray="5 5"/><rect x="222" y="44" width="70" height="32" rx="10" fill="#000"/></svg>
+          <p>Model output is a claim, not a fact. Validate it before it reaches a database, a deck or a person.</p>
+          <div class="ev"><span><b>Analyst</b> — 100% of out-of-scope questions refused.</span><span><b>Signzy</b> — every tool call scoped to the rep asking.</span></div>
+        </article>
+        <article class="way" style="--c:var(--sun)">
+          <h3 class="display">Measure <i>for real</i></h3>
+          <svg class="mini" viewBox="0 0 300 120" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="M10 110 H290"/><rect x="20" y="40" width="34" height="70" rx="6" fill="#000"/><rect x="66" y="24" width="34" height="86" rx="6" fill="#fff"/><rect x="112" y="56" width="34" height="54" rx="6" fill="#000"/><rect x="158" y="14" width="34" height="96" rx="6" fill="#fff"/><rect x="204" y="34" width="34" height="76" rx="6" fill="#000"/><rect x="250" y="20" width="34" height="90" rx="6" fill="#fff"/></svg>
+          <p>“It ran without errors” isn’t an eval. Execute the output, compare it to ground truth, and time it.</p>
+          <div class="ev"><span><b>Tata Electronics</b> — LLM benchmarking pipeline.</span><span><b>Analyst</b> — SQL executed and diffed against truth.</span></div>
+        </article>
+        <article class="way" style="--c:var(--blue)">
+          <h3 class="display">Fail on <i>purpose</i></h3>
+          <svg class="mini" viewBox="0 0 300 120" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><rect x="8" y="44" width="70" height="32" rx="10" fill="#fff"/><path d="M78 60 H120" stroke-dasharray="5 5"/><path d="M120 60 L145 35 L170 60 L145 85 Z" fill="#000"/><path d="M170 60 H220 M145 35 V14 H250 V44 M145 85 V106 H250 V76" stroke-dasharray="5 5"/><rect x="220" y="44" width="70" height="32" rx="10" fill="#fff"/></svg>
+          <p>Decide what happens when a model is unsure or a provider is down — before it happens.</p>
+          <div class="ev"><span><b>Fact check</b> — unsure claims escalate to retrieval + NLI.</span><span><b>CurriculumGuard</b> — rollback on instability.</span></div>
+        </article>
+        <article class="way" style="--c:var(--mint)">
+          <h3 class="display">Own the <i>whole loop</i></h3>
+          <svg class="mini" viewBox="0 0 300 120" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><circle cx="150" cy="60" r="44" stroke-dasharray="5 5"/><rect x="118" y="2" width="64" height="26" rx="10" fill="#fff"/><rect x="200" y="47" width="64" height="26" rx="10" fill="#000"/><rect x="118" y="92" width="64" height="26" rx="10" fill="#fff"/><rect x="36" y="47" width="64" height="26" rx="10" fill="#fff"/></svg>
+          <p>Data, training, evaluation, serving and the API around it. The bugs live in the handoffs.</p>
+          <div class="ev"><span><b>Veritas AI</b> — curate → train → evaluate → host.</span><span><b>Tata Electronics</b> — on-prem RAG, chunking to API routing.</span></div>
+        </article>
+        <article class="way" style="--c:var(--violet);--ink:#fff">
+          <h3 class="display">Ship it, <i>then prove it</i></h3>
+          <svg class="mini" viewBox="0 0 300 120" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="8" y="30" width="120" height="60" rx="12"/><path d="M24 50 H96 M24 64 H80 M24 78 H104"/><path d="M128 60 H172" stroke-dasharray="5 5"/><rect x="172" y="30" width="120" height="60" rx="12" fill="#fff"/><path d="M196 60 L214 76 L268 44" stroke="#000" stroke-width="4"/></svg>
+          <p>Published to PyPI, deployed on WhatsApp, demoed with real data — with the numbers attached.</p>
+          <div class="ev"><span><b>CurriculumGuard</b> — on PyPI.</span><span><b>Fact check</b> — live on WhatsApp.</span></div>
+        </article>
+      </div>
+      <div class="rail-btns" data-for="rail"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div>
+    </div>
+  </section>
+
+  <!-- ============ INTERLUDE ============ -->
+  <section class="tiles" aria-label="A few things I believe about building">
+    <p class="sr-only">It works on my GPU. Evals before vibes. One more epoch. Trust, but validate. The bug was in the data. Read the stack trace. Latency is a feature. Measure twice, deploy once.</p>
+    <div class="tile-row" aria-hidden="true">
+      <span class="tile" style="--c:var(--paper)">It works on my GPU</span><span class="tile i" style="--c:var(--ember)">Evals before vibes</span><span class="tile" style="--c:var(--blue)">One more epoch</span><span class="tile i" style="--c:var(--sun)">Trust, but validate</span>
+      <span class="tile" style="--c:var(--paper)">It works on my GPU</span><span class="tile i" style="--c:var(--ember)">Evals before vibes</span><span class="tile" style="--c:var(--blue)">One more epoch</span><span class="tile i" style="--c:var(--sun)">Trust, but validate</span>
+    </div>
+    <div class="tile-row rev" aria-hidden="true">
+      <span class="tile i" style="--c:var(--mint)">The bug was in the data</span><span class="tile" style="--c:var(--lavender)">Read the stack trace</span><span class="tile i" style="--c:var(--paper)">Latency is a feature</span><span class="tile" style="--c:var(--blue)">Measure twice, deploy once</span>
+      <span class="tile i" style="--c:var(--mint)">The bug was in the data</span><span class="tile" style="--c:var(--lavender)">Read the stack trace</span><span class="tile i" style="--c:var(--paper)">Latency is a feature</span><span class="tile" style="--c:var(--blue)">Measure twice, deploy once</span>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="panel paper" id="experience" aria-labelledby="exp-title">
+    <div class="wrap exp">
+      <h2 id="exp-title" class="say reveal">Where I’ve shipped</h2>
+      <p class="epi reveal">“With great power comes great responsibility.”<span>— Uncle Ben, on per-user access scoping</span></p>
+      <div class="toggle reveal" role="tablist" aria-label="Internships">
+        <span class="knob" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" data-job="signzy">Signzy · 2026</button>
+        <button role="tab" aria-selected="false" data-job="tata">Tata Electronics · 2025</button>
+      </div>
+
+      <div class="job on" data-job="signzy" role="tabpanel">
+        <div class="art" style="--c:var(--lavender)">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 120 C 180 20, 320 280, 660 100"/></svg>
+          <div class="media in" data-demo="signzy" data-title="sales connector · scoped per rep" data-mock="Illustration"></div>
+        </div>
+        <div>
+          <span class="label">Jun — Nov 2026 · Gurugram</span>
+          <h3 class="display" style="margin-top:14px">Sign<i>zy</i></h3>
+          <div class="role"><b>Technical Intern</b></div>
+          <p class="lede">AI tools for the sales team, built on their real data and scoped so each rep sees only their own.</p>
+          <ul class="points" style="--c:var(--lavender)">
+            <li>Built an in-house MCP server that works as a ChatGPT connector: sales reps query their own accounts and deals with per-user scoped access, plus tools for product info, presentations and image generation.</li>
+            <li>Built its data layer in Python: deals from HubSpot, rep data from Excel and product data from the internal API portal, loaded into PostgreSQL, mapped onto an ontology and updated daily.</li>
+            <li>Built LLM-driven internal tools on FastAPI and React, and shipped a learning management system end to end.</li>
+          </ul>
+          <div class="chips"><span class="chip">MCP</span><span class="chip">Tool calling</span><span class="chip">PostgreSQL</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
+        </div>
+      </div>
+
+      <div class="job" data-job="tata" role="tabpanel">
+        <div class="art" style="--c:var(--blue)">
+          <svg class="swoosh" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M660 60 C 420 220, 220 0, -60 220"/></svg>
+          <div class="media in" data-demo="tata" data-title="on-prem document Q&amp;A" data-mock="Illustration"></div>
+        </div>
+        <div>
+          <span class="label">Jun — Aug 2025 · Bengaluru</span>
+          <h3 class="display" style="margin-top:14px">Tata <i>Electronics</i></h3>
+          <div class="role"><b>AI Engineer Intern</b></div>
+          <p class="lede">Production LLM workflows where the data can’t leave the building.</p>
+          <ul class="points" style="--c:var(--blue)">
+            <li>Built an LLM benchmarking module measuring response quality, latency and consistency of Ollama-hosted models.</li>
+            <li>Engineered parts of an on-premise RAG service for enterprise data: chunking, retrieval, API routing and prompt structuring.</li>
+          </ul>
+          <div class="chips"><span class="chip">On-prem LLMs</span><span class="chip">Ollama</span><span class="chip">RAG</span><span class="chip">Benchmarking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section class="panel paper" id="proof" aria-labelledby="proof-title">
+    <div class="wrap proof">
+      <div class="reveal">
+        <h2 id="proof-title" class="display">Don’t take <i>my word for it</i></h2>
+        <p class="lede">Numbers from each repository’s own eval runs — measured, not estimated.</p>
+        <p class="epi reveal">“In God we trust. All others must bring data.”<span>— W. Edwards Deming</span></p>
+        <div class="actions"><a class="pill fill" href="work/analyst.html">Read a case study →</a></div>
+        <div class="awards"><span class="chip">Smart Delhi Ideathon 2025 · <b>Top 50</b></span><span class="chip">Smart India Hackathon 2025</span><span class="chip">OCI Generative AI Professional</span></div>
+      </div>
+      <div class="stats-col reveal">
+      <div class="stats" id="stats">
+        <div class="stat" style="--c:var(--lavender)"><span class="num">95.2%</span><p>Eval suite pass rate — 40 of 42 checks with real LLM calls.</p><blockquote class="quip">“Forty passed. The other two are now my favourite tests.”</blockquote><span class="label">AI Business Analyst</span></div>
+        <div class="stat" style="--c:var(--ember)"><span class="num">96%</span><p>Validation accuracy on a 142K-row multilingual split.</p><blockquote class="quip">“Still more reliable than the family WhatsApp group.”</blockquote><span class="label">Fake News Checker</span></div>
+        <div class="stat" style="--c:var(--mint)"><span class="num">0.97</span><p>MRR@5 for hybrid BM25 + dense retrieval, up from 0.86 dense-only.</p><blockquote class="quip">“Turns out BM25, born 1994, still has hands.”</blockquote><span class="label">Paper2Signal</span></div>
+        <div class="stat" style="--c:var(--blue)"><span class="num">3.71×</span><p>Faster evaluation grading — async vs. sequential, measured on live API calls.</p><blockquote class="quip">“The graders were waiting on each other like a group project.”</blockquote><span class="label">Veritas AI</span></div>
+        <div class="stat" style="--c:var(--sun)"><span class="num">98.7%</span><p>Curated dataset quality, with a 1.7% near-duplicate rate.</p><blockquote class="quip">“The other 1.3% knows what it did.”</blockquote><span class="label">Veritas AI</span></div>
+        <div class="stat" style="--c:var(--violet);--ink:#fff"><span class="num">8.88</span><p>CGPA, B.Tech in AI &amp; Machine Learning, USAR (GGSIPU), graduating 2027.</p><blockquote class="quip">“The missing 1.12 went into side projects.”</blockquote><span class="label">Education</span></div>
+      </div>
+      <div class="rail-btns" data-for="stats"><button type="button" data-dir="-1" aria-label="Previous numbers">←</button><button type="button" data-dir="1" aria-label="Next numbers">→</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="panel writing" id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <div class="writing-top reveal"><span class="label">Writing · Medium</span><a class="pill" href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">All posts ↗</a></div>
+      <a class="post reveal" href="https://medium.com/@jainshaurya19/your-model-isnt-overfitting-your-dataset-is-actively-sabotaging-it-10b2d6e6b9d1" target="_blank" rel="noopener">
+        <h2 id="writing-title" class="display">Your model isn’t overfitting. <i>Your dataset is actively sabotaging it.</i></h2>
+        <span class="pill fill lg">Read on Medium ↗</span>
+      </a>
+      <p class="epi reveal">“Garbage in, garbage out.”<span>— the oldest rule in computing, still undefeated</span></p>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT ============ -->
+  <section class="kit" id="toolkit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <h2 id="kit-title" class="say reveal">Comfortable across the stack — from the training loop to the API.</h2>
+    </div>
+    <div class="kit-rows" aria-label="Tools">
+      <div class="kit-row">
+        <div class="tool" style="--c:var(--ember)"><b>PyTorch</b><span>Training</span></div><div class="tool" style="--c:var(--sun)"><b>LangGraph</b><span>Agents</span></div><div class="tool" style="--c:var(--lavender)"><b>LangChain</b><span>Agents · RAG</span></div><div class="tool" style="--c:var(--mint)"><b>GRPO · TRL</b><span>RL fine-tuning</span></div><div class="tool" style="--c:var(--blue)"><b>Unsloth</b><span>LoRA / QLoRA</span></div><div class="tool" style="--c:var(--violet);--ink:#fff"><b>Hugging Face</b><span>Models</span></div><div class="tool" style="--c:var(--paper)"><b>FAISS</b><span>Vector search</span></div><div class="tool" style="--c:var(--ember)"><b>ChromaDB</b><span>Vector store</span></div><div class="tool" style="--c:var(--sun)"><b>Ollama</b><span>On-prem LLMs</span></div>
+        <div class="tool" style="--c:var(--ember)" aria-hidden="true"><b>PyTorch</b><span>Training</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><b>LangGraph</b><span>Agents</span></div><div class="tool" style="--c:var(--lavender)" aria-hidden="true"><b>LangChain</b><span>Agents · RAG</span></div><div class="tool" style="--c:var(--mint)" aria-hidden="true"><b>GRPO · TRL</b><span>RL fine-tuning</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><b>Unsloth</b><span>LoRA / QLoRA</span></div><div class="tool" style="--c:var(--violet);--ink:#fff" aria-hidden="true"><b>Hugging Face</b><span>Models</span></div><div class="tool" style="--c:var(--paper)" aria-hidden="true"><b>FAISS</b><span>Vector search</span></div><div class="tool" style="--c:var(--ember)" aria-hidden="true"><b>ChromaDB</b><span>Vector store</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><b>Ollama</b><span>On-prem LLMs</span></div>
+      </div>
+      <div class="kit-row rev">
+        <div class="tool" style="--c:var(--mint)"><b>FastAPI</b><span>APIs</span></div><div class="tool" style="--c:var(--paper)"><b>Celery · Redis</b><span>Job queues</span></div><div class="tool" style="--c:var(--blue)"><b>PostgreSQL</b><span>Data</span></div><div class="tool" style="--c:var(--lavender)"><b>Docker</b><span>Shipping</span></div><div class="tool" style="--c:var(--sun)"><b>Next.js · React</b><span>Frontends</span></div><div class="tool" style="--c:var(--ember)"><b>MLflow · DVC</b><span>Experiments</span></div><div class="tool" style="--c:var(--violet);--ink:#fff"><b>XLM-RoBERTa</b><span>Multilingual NLP</span></div><div class="tool" style="--c:var(--mint)"><b>PyPI</b><span>Packaging</span></div><div class="tool" style="--c:var(--blue)"><b>WhatsApp API</b><span>Deployment</span></div>
+        <div class="tool" style="--c:var(--mint)" aria-hidden="true"><b>FastAPI</b><span>APIs</span></div><div class="tool" style="--c:var(--paper)" aria-hidden="true"><b>Celery · Redis</b><span>Job queues</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><b>PostgreSQL</b><span>Data</span></div><div class="tool" style="--c:var(--lavender)" aria-hidden="true"><b>Docker</b><span>Shipping</span></div><div class="tool" style="--c:var(--sun)" aria-hidden="true"><b>Next.js · React</b><span>Frontends</span></div><div class="tool" style="--c:var(--ember)" aria-hidden="true"><b>MLflow · DVC</b><span>Experiments</span></div><div class="tool" style="--c:var(--violet);--ink:#fff" aria-hidden="true"><b>XLM-RoBERTa</b><span>Multilingual NLP</span></div><div class="tool" style="--c:var(--mint)" aria-hidden="true"><b>PyPI</b><span>Packaging</span></div><div class="tool" style="--c:var(--blue)" aria-hidden="true"><b>WhatsApp API</b><span>Deployment</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="panel sun">
+      <svg class="swoosh" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 520 C 120 380, 120 80, 420 -60"/></svg>
+      <h2 class="display">Got a hard problem? <i>Let’s talk</i></h2>
+      <p>Hiring for AI engineering, or have an LLM in the middle of something important? I reply to every message.</p>
+      <p class="epi reveal">“I’ll be back.”<span>— The Terminator, and also me, in your inbox</span></p>
+      <div class="mailbox"><span>jainshaurya19@gmail.com</span><a class="pill fill lg" href="mailto:jainshaurya19@gmail.com">Email me ↗</a></div>
+    </div>
+    <div class="panel sun">
+      <svg class="swoosh" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"><path d="M680 520 C 460 420, 520 120, 180 -60"/></svg>
+      <h2 class="display">The full <i>story</i></h2>
+      <p>Two internships, five shipped systems, and the details that don’t fit on a page like this one.</p>
+      <div class="actions">
+        <a class="pill fill lg" href="resume.html">Résumé →</a>
+        <a class="pill lg" href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill lg" href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile-row">
+      <span class="tile" style="--c:var(--ember)">Thanks for scrolling</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+      <span class="tile" style="--c:var(--ember)">Thanks for scrolling</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="soc">
+      <a href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="mailto:jainshaurya19@gmail.com">Email ↗</a>
+      <a href="resume.html">Résumé →</a>
+    </div>
+    <div class="panel mint">
+      <h2 class="display">Evals or it <br><i>didn’t happen.</i></h2>
+      <nav aria-label="Footer">
+        <a href="#top">Home</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#proof">Proof</a><a href="#writing">Writing</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="base label"><span>© 2026 Shaurya Jain</span><span>Delhi, India · Open to AI engineering roles</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=27" defer></script>
+<script src="assets/demos.js?v=27" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+/* Hero 3D: a data pipeline drawn as a diagram. A lattice of nodes and links sweeps behind the title;
+   packets of data flow along it, outputs drift out of spec (ember), and a violet eval ring travels the
+   pipe checking them back in. */
+import * as THREE from 'three';
+
+const canvas = document.getElementById('gl');
+const hero = canvas.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xdceeff, 20, 34);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+camera.position.set(0, 0, 26);
+
+const BLUE = new THREE.Color(0x2f8cf5), OK = new THREE.Color(0x5c4ade), BAD = new THREE.Color(0xfb4903);
+const rig = new THREE.Group(); scene.add(rig);
+const tilt = new THREE.Group(); rig.add(tilt);
+
+/* ---- the pipe's path: an S that enters bottom-left and leaves top-right ---- */
+const curve = new THREE.CatmullRomCurve3([
+  [-17, -4.5, -3], [-11, -6.5, 0], [-6, -3.2, 2], [-6.8, 2.4, 0.5], [-2.6, 4.8, -1.5],
+  [1.4, 1.6, 0], [0, -2.6, 2], [4.6, -5.2, 1], [9.4, -2.2, -0.5], [11.2, 3, -1.5], [17, 7, -3],
+].map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.5);
+
+const M = 120, K = 10, RAD = 1.25, TWIST = 0.09;
+const frames = curve.computeFrenetFrames(M - 1, false);
+const nodes = [];
+for (let i = 0; i < M; i++) {
+  const u = i / (M - 1), c = curve.getPointAt(u);
+  for (let j = 0; j < K; j++) {
+    const th = (j / K) * Math.PI * 2 + i * TWIST;
+    const dir = frames.normals[i].clone().multiplyScalar(Math.cos(th)).addScaledVector(frames.binormals[i], Math.sin(th));
+    nodes.push({ i, j, u, dir, home: c.clone().addScaledVector(dir, RAD), pos: c.clone(), off: new THREE.Vector3(), target: new THREE.Vector3(), flagged: false, inked: false, pop: 0, hoop: i % 4 === 0 });
+  }
+}
+const at = (i, j) => nodes[i * K + ((j % K) + K) % K];
+
+const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), nodes.length);
+nodes.forEach((n, k) => dots.setColorAt(k, BLUE));
+tilt.add(dots);
+
+/* links: along the pipe (every lane) and hoops every 4th ring */
+const E = [];
+for (let i = 0; i < M; i++) for (let j = 0; j < K; j++) {
+  if (i < M - 1) E.push([i * K + j, (i + 1) * K + j]);
+  if (i % 4 === 0) E.push([i * K + j, i * K + (j + 1) % K]);
+}
+const edgePos = new Float32Array(E.length * 6);
+const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
+tilt.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x2f8cf5, transparent: true, opacity: 0.42 })));
+
+/* data packets riding the lanes */
+const P = 46;
+const packets = Array.from({ length: P }, () => ({ j: (Math.random() * K) | 0, u: Math.random(), speed: 0.05 + Math.random() * 0.05 }));
+const packMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: 0x000000 }), P);
+tilt.add(packMesh);
+
+/* the eval ring */
+const ring = new THREE.Mesh(new THREE.TorusGeometry(RAD * 1.45, 0.05, 10, 80), new THREE.MeshBasicMaterial({ color: OK }));
+const ringDisc = new THREE.Mesh(new THREE.CircleGeometry(RAD * 1.45, 64), new THREE.MeshBasicMaterial({ color: OK, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }));
+tilt.add(ring, ringDisc);
+const Z = new THREE.Vector3(0, 0, 1);
+
+/* ---- layout: the pipe spans the hero; on portrait screens it runs top to bottom ---- */
+let W = 1, H = 1;
+function layout() {
+  W = hero.clientWidth; H = hero.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  const hh = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z, hw = hh * camera.aspect;
+  const portrait = W / H < 0.9;
+  rig.rotation.z = portrait ? -Math.PI / 2.4 : 0;
+  rig.scale.setScalar(portrait ? (2 * hh) / 30 : (2 * hw) / 30);
+  rig.position.set(0, portrait ? 0 : -hh * 0.04, 0);
+  if (reduce) frame(performance.now());
+}
+
+/* ---- pointer ---- */
+const pointer = { x: -1e4, y: -1e4, nx: 0, ny: 0, active: false };
+hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect();
+  pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+  pointer.nx = pointer.x / r.width - 0.5; pointer.ny = pointer.y / r.height - 0.5; pointer.active = true;
+});
+hero.addEventListener('pointerleave', () => { pointer.active = false; pointer.nx = pointer.ny = 0; });
+
+function flag(n, k, s = 1) {
+  if (n.flagged) return;
+  n.flagged = true;
+  n.target.copy(n.dir).multiplyScalar((0.5 + Math.random() * 0.7) * s);
+}
+
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), v = new THREE.Vector3(), tmp = new THREE.Color();
+const t0 = performance.now();
+const INTRO = 1.8, SWEEP = 6.5;
+let lastFlag = 0, lastT = 0, raf = 0, visible = true;
+if (reduce) for (let k = 0; k < 40; k++) { const n = nodes[(Math.random() * nodes.length) | 0]; flag(n); n.off.copy(n.target); }
+
+function frame(now) {
+  const t = Math.max(0, (now - t0) / 1000), dt = Math.max(0, Math.min(0.05, t - lastT)); lastT = t;
+  const grow = reduce ? 1 : Math.min(1, t / INTRO);
+  const growE = 1 - Math.pow(1 - grow, 3);
+
+  if (!reduce) {
+    tilt.rotation.x += ((pointer.ny * 0.35) - tilt.rotation.x) * 0.04;
+    tilt.rotation.y += ((pointer.nx * 0.45 + Math.sin(t * 0.25) * 0.06) - tilt.rotation.y) * 0.04;
+    tilt.position.y = Math.sin(t * 0.6) * 0.15;
+  }
+  scene.updateMatrixWorld();
+
+  if (!reduce && grow === 1 && t - lastFlag > 0.09) { lastFlag = t; const k = (Math.random() * nodes.length) | 0; flag(nodes[k], k); }
+
+  // eval ring travels the pipe
+  const us = reduce ? 0.55 : ((t % SWEEP) / SWEEP);
+  const show = grow === 1 && !reduce;
+  ring.visible = ringDisc.visible = show;
+  if (show) {
+    const p = curve.getPointAt(us), tan = curve.getTangentAt(us);
+    ring.position.copy(p); ringDisc.position.copy(p);
+    ring.quaternion.setFromUnitVectors(Z, tan); ringDisc.quaternion.copy(ring.quaternion);
+  }
+
+  let colorDirty = false;
+  nodes.forEach((n, k) => {
+    if (pointer.active && !reduce && grow === 1 && (k & 1) === 0) {
+      v.copy(n.pos).applyMatrix4(tilt.matrixWorld).project(camera);
+      if (Math.hypot((v.x + 1) / 2 * W - pointer.x, (1 - v.y) / 2 * H - pointer.y) < 40) flag(n, k, 1.3);
+    }
+    if (n.flagged && show && Math.abs(n.u - us) < 0.012) { n.flagged = false; n.inked = false; n.target.set(0, 0, 0); n.pop = 1; }
+    if (n.flagged && !n.inked) { n.inked = true; dots.setColorAt(k, BAD); colorDirty = true; }
+    if (!n.flagged && n.pop > 0) { n.pop = Math.max(0, n.pop - 0.02); dots.setColorAt(k, tmp.copy(BLUE).lerp(OK, n.pop)); colorDirty = true; }
+    if (!reduce) n.off.lerp(n.target, n.flagged ? 0.05 : 0.1);
+    n.pos.copy(n.home).add(n.off);
+    const on = n.u <= growE ? 1 : 0;
+    const size = on * (n.hoop ? 0.085 : 0.06) * (1 + 1.4 * n.pop) * (n.flagged ? 1.5 : 1);
+    m4.compose(n.pos, q, s3.setScalar(size)); dots.setMatrixAt(k, m4);
+  });
+  dots.instanceMatrix.needsUpdate = true;
+  if (colorDirty) dots.instanceColor.needsUpdate = true;
+
+  E.forEach(([a, b], k) => {
+    const A = nodes[a], B = nodes[b];
+    if (B.u > growE) { A.pos.toArray(edgePos, k * 6); A.pos.toArray(edgePos, k * 6 + 3); }
+    else { A.pos.toArray(edgePos, k * 6); B.pos.toArray(edgePos, k * 6 + 3); }
+  });
+  edgeGeo.attributes.position.needsUpdate = true;
+
+  packets.forEach((p, k) => {
+    if (!reduce) p.u += p.speed * dt;
+    if (p.u >= 1) { p.u = 0; p.j = (Math.random() * K) | 0; }
+    const f = Math.max(0, p.u) * (M - 1), i = Math.max(0, Math.min(M - 2, Math.floor(f)));
+    v.lerpVectors(at(i, p.j).pos, at(i + 1, p.j).pos, f - i);
+    m4.compose(v, q, s3.setScalar(p.u <= growE ? 0.07 : 0)); packMesh.setMatrixAt(k, m4);
+  });
+  packMesh.instanceMatrix.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+
+function loop(now) { frame(now); raf = requestAnimationFrame(loop); }
+const start = () => { if (!raf && visible && !reduce) raf = requestAnimationFrame(loop); };
+const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+new ResizeObserver(layout).observe(hero);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(hero);
+layout();
+frame(performance.now());
+document.documentElement.classList.add('gl-ready');
+start();
+</script>
+</body>
+</html>

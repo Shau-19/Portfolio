@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Business Analyst — Shaurya Jain</title>
+<meta name="description" content="Ask a business question about your spreadsheets, databases and documents, in any of nine languages. It decides where the answer lives, explains why a number moved, and refuses when the answer isn’t there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=27">
+</head>
+<body>
+
+<div class="strip" aria-label="Open to AI engineering roles">
+  <div class="strip-track" aria-hidden="true"><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span></div>
+</div>
+
+<header class="nav">
+  <div class="bar">
+    <a href="../index.html" class="logo" aria-label="Shaurya Jain, home">SJ</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="pill" href="../index.html#work">Work</a>
+      <a class="pill" href="../index.html#experience">Experience</a>
+      <a class="pill" href="../index.html#proof">Proof</a>
+      <a class="pill" href="../index.html#toolkit">Toolkit</a>
+      <a class="pill" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <button class="plus" type="button" aria-label="Open menu" aria-expanded="false">+</button>
+      <a class="pill fill" href="../resume.html">Résumé</a>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a><a href="../index.html#writing">Writing</a><a href="../index.html#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <header class="panel case-hero" style="--c:var(--mint)">
+    <div class="wrap">
+      <div>
+        <div class="crumbs"><a class="pill sm" href="../index.html#work">← All work</a><span class="pill sm">NL → SQL + RAG · Multilingual</span></div>
+        <h1 class="display">AI Business <i>Analyst</i></h1>
+        <p class="lede">Ask a business question about your spreadsheets, databases and documents, in any of nine languages. It decides where the answer lives, explains why a number moved, and refuses when the answer isn’t there.</p>
+        <div class="actions"><a class="pill fill lg" href="https://github.com/Shau-19/ai-business-analyst" target="_blank" rel="noopener">Repository ↗</a><a class="pill lg" href="#how">How it works ↓</a></div>
+      </div>
+      <div class="hero-stats"><div class="hs"><b>40/42</b><span>eval checks</span></div><div class="hs"><b>100%</b><span>SQL correctness</span></div><div class="hs"><b>100%</b><span>refusals</span></div><div class="hs"><b>9</b><span>languages</span></div></div>
+    </div>
+  </header>
+
+  <section class="panel paper demo-stage" aria-label="Demo">
+    <div class="media" data-demo="analyst" data-title="ai-business-analyst · chat" data-video="../media/analyst.mp4"></div>
+    <div class="cap"><span class="label">A “why” question, a Spanish SQL question, and a refusal</span><span class="label muted">Mock demo · built from the repository’s own examples</span></div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="problem">
+    <div class="wrap block two">
+      <h2 id="problem" class="say reveal">SQL gets the number. It can’t tell you why.</h2>
+      <div class="prose reveal"><p>Text-to-SQL tools answer “how many” well and “why” badly. Document chatbots are the opposite: good at explaining, vague with numbers. Real business questions need both, and real files are messy: “$1,299.00” in a price column, “Nrth” for North, five date formats.</p>
+        <p>The analyst loads each file twice, as tables for exact numbers and as text for context, then routes every question to SQL, documents, both, a forecast, or a polite refusal.</p></div>
+    </div>
+  </section>
+
+  <section class="panel paper" id="how" aria-labelledby="how-title">
+    <div class="wrap block" style="padding-bottom:0">
+      <span class="label">How it works</span>
+      <h2 id="how-title" class="display reveal" style="margin-top:14px">Step <i>by step</i></h2>
+    </div>
+    <div class="flow" style="padding-bottom:clamp(60px,8vw,110px)">
+      <article class="stepc" style="--c:var(--lavender)"><span class="tag">Import</span><h3>Upload and clean</h3><p>Prices, units, dates and misspelt categories become clean values. Every change is listed in a Data health panel; nothing is guessed.</p></article>
+      <article class="stepc" style="--c:var(--mint)"><span class="tag">&lt;50 ms</span><h3>Detect language</h3><p>The question’s language is detected so the answer comes back in it.</p></article>
+      <article class="stepc" style="--c:var(--blue)"><span class="tag">~200 ms</span><h3>Route</h3><p>Keyword rules plus an LLM classify the question: SQL, document, hybrid, forecast or general.</p></article>
+      <article class="stepc" style="--c:var(--sun)"><span class="tag">Numbers</span><h3>SQL agent</h3><p>Llama 3.3 70B writes read-only SQL. An authorizer blocks any table outside the conversation, with a time limit on every query.</p></article>
+      <article class="stepc" style="--c:var(--ember)"><span class="tag">Context</span><h3>Document agent</h3><p>FAISS search over the session’s own files. A rerank-score guard refuses when nothing relevant comes back.</p></article>
+      <article class="stepc" style="--c:var(--paper)"><span class="tag">Why</span><h3>Driver analysis</h3><p>For “why” questions, compares the segment with the rest on every column and keeps only differences big enough to explain the gap.</p></article>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="dec-title">
+    <div class="wrap block">
+      <span class="label">Design decisions</span>
+      <h2 id="dec-title" class="display reveal" style="margin:14px 0 clamp(28px,4vw,50px)">What failed <i>first</i></h2>
+      <div class="decision reveal">
+        <h3 class="display">Why, <i>not just what</i></h3>
+        <div><span class="chip was">Tried: A GROUP BY that only shows Sales is higher</span><p>The driver analysis compares the segment against all others on every column, keeps differences that line up with the gap, then checks how much of the gap disappears without them. On IBM HR data: Sales Representatives are 39.8% attrition vs 14.7%, and explain about 74% of the gap.</p><p>Every number comes from pandas, never from the LLM.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Treat SQL <i>as hostile</i></h3>
+        <div><span class="chip was">Tried: LLM-written SQL running on real data</span><p>The database opens read-only, an SQLite authorizer refuses tables outside the conversation (blocking tricks like <code>main.t</code>, quoted names, comments and subqueries), and every query has a time limit. Prompt-injection and destructive questions run against a live server in the test suite.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Refuse, <i>don’t guess</i></h3>
+        <div><span class="chip was">Tried: Out-of-scope questions answered with confident nonsense</span><p>A dual-threshold rerank guard turns “what’s the CEO’s phone number?” into a refusal. It refused all five out-of-scope questions in the eval suite.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">The eval <i>found bugs</i></h3>
+        <div><span class="chip was">Tried: Scoring “did it run without errors”</span><p>The eval executes generated SQL and diffs the result against answers computed independently in Python. Writing it exposed three real bugs: unquoted identifiers that crashed schema introspection for the whole database, two different table-name sanitisers that could disagree, and missing dependencies that silently broke BM25 on a clean install.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Follow the <i>thread</i></h3>
+        <div><span class="chip was">Tried: One-shot answers to multi-step questions</span><p>“How many orders came from the region that switched to SwiftShip?” needs a region from a PDF and a count from a spreadsheet. The investigator plans linked steps and keeps an answer only if its quote really appears in the source. On 18 such questions it got 18 right, against 11 for the single-shot route, at about 11 s per answer instead of 1.5 s.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="res-title">
+    <div class="wrap block">
+      <span class="label">Results</span>
+      <h2 id="res-title" class="display reveal" style="margin-top:14px">Measured, <i>not estimated</i></h2>
+      <p class="lede" style="max-width:36em;margin-top:18px"><code>evaluation/eval_suite.py</code> runs in-process with real Groq calls. Two routing misses are reported as they are, not tuned away.</p>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>Suite</th><th>Result</th><th>What it checks</th></tr></thead><tbody>
+          <tr><td>Routing</td><td><b>87%</b> (13/15)</td><td>SQL / document / hybrid / forecast / general</td></tr>
+          <tr><td>SQL correctness</td><td><b>100%</b> (8/8)</td><td>Result executed and diffed against ground truth</td></tr>
+          <tr><td>RAG faithfulness</td><td><b>100%</b> (5/5)</td><td>Answers checked against facts in the source .docx</td></tr>
+          <tr><td>Refusal</td><td><b>100%</b> (5/5)</td><td>CEO’s phone, live stock price, SSN… must be refused</td></tr>
+          <tr><td>Language detection</td><td><b>100%</b> (9/9)</td><td>en, es, fr, de, hi, zh, ja, ar, pt</td></tr>
+          <tr><td>Multi-step investigator</td><td><b>18/18</b> vs 11/18</td><td>Evidence recall 0.73 → 1.00</td></tr>
+        </tbody></table></div>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>Public dataset</th><th>Documented finding</th><th>The analyst finds</th></tr></thead><tbody>
+          <tr><td>IBM Telco churn (7,043)</td><td>Fiber customers pay more, lack add-ons</td><td>Monthly charges 91.50 vs 43.79</td></tr>
+          <tr><td>IBM HR attrition (1,470)</td><td>Sales Reps drive attrition</td><td>39.8% attrition; income $2,626 vs $6,735</td></tr>
+          <tr><td>Superstore (8,399)</td><td>Tables lose money</td><td>Rows mentioning tables average −$127 profit</td></tr>
+          <tr><td>Clothing reviews (23,486)</td><td>Trend items draw fit complaints</td><td>Return/fit theme in 29% vs 16% of reviews</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="lim-title">
+    <div class="wrap block">
+      <span class="label">Limits</span>
+      <h2 id="lim-title" class="display reveal" style="margin-top:14px">Where it <i>falls short</i></h2>
+      <div class="limits">
+        <div class="limit"><b>Hybrid routing is the weak spot</b><p>Both routing misses were ambiguous “explain and show the numbers” questions.</p></div>
+        <div class="limit"><b>Careful is slower</b><p>The investigator takes about 11 s per answer against 1.5 s for the single-shot route.</p></div>
+        <div class="limit"><b>My own test set</b><p>The 18 multi-step questions are a small set I wrote myself; the design notes say what that does and doesn’t show.</p></div>
+        <div class="limit"><b>Depends on a hosted LLM</b><p>SQL and answers use Groq’s Llama 3.3 70B, so latency follows the provider.</p></div>
+      </div>
+      <div class="stack"><span class="pill">Groq Llama 3.3 70B</span><span class="pill">FastAPI</span><span class="pill">FAISS</span><span class="pill">all-MiniLM-L6-v2</span><span class="pill">BM25</span><span class="pill">pandas</span><span class="pill">SQLite · PostgreSQL · MySQL</span><span class="pill">Prophet</span><span class="pill">MCP server</span><span class="pill">A2A</span><span class="pill">React</span><span class="pill">pytest (427 tests)</span></div>
+    </div>
+  </section>
+
+  <a class="next" href="veritas.html" style="--c:var(--blue)">
+    <span class="label">Next project →</span>
+    <b>Veritas <i>AI</i></b>
+  </a>
+</main>
+
+<footer>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile-row">
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="soc">
+      <a href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="mailto:jainshaurya19@gmail.com">Email ↗</a>
+      <a href="../resume.html">Résumé →</a>
+    </div>
+    <div class="panel mint">
+      <h2 class="display">Evals or it <br><i>didn’t happen.</i></h2>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a><a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a>
+      </nav>
+      <div class="base label"><span>© 2026 Shaurya Jain</span><span>Delhi, India · Open to AI engineering roles</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=27" defer></script>
+<script src="../assets/demos.js?v=27" defer></script>
+</body>
+</html>

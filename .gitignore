@@ -1,0 +1,17 @@
+# Editor / extension files
+.github/
+.vscode/
+.claude/
+
+# Design references and old drafts (kept locally, not published)
+slush/
+slush-v1.html
+slush-v2-diagrams.html
+editorial.html
+superhuman.html
+caldera.html
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

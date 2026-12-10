@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurriculumGuard — Shaurya Jain</title>
+<meta name="description" content="An optimizer for data. CurriculumGuard watches how a PyTorch model learns each sample and turns down the ones that hurt, during training, without restarts. Safety checks can roll any change back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=27">
+</head>
+<body>
+
+<div class="strip" aria-label="Open to AI engineering roles">
+  <div class="strip-track" aria-hidden="true"><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span></div>
+</div>
+
+<header class="nav">
+  <div class="bar">
+    <a href="../index.html" class="logo" aria-label="Shaurya Jain, home">SJ</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="pill" href="../index.html#work">Work</a>
+      <a class="pill" href="../index.html#experience">Experience</a>
+      <a class="pill" href="../index.html#proof">Proof</a>
+      <a class="pill" href="../index.html#toolkit">Toolkit</a>
+      <a class="pill" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <button class="plus" type="button" aria-label="Open menu" aria-expanded="false">+</button>
+      <a class="pill fill" href="../resume.html">Résumé</a>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a><a href="../index.html#writing">Writing</a><a href="../index.html#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <header class="panel case-hero" style="--c:var(--sun)">
+    <div class="wrap">
+      <div>
+        <div class="crumbs"><a class="pill sm" href="../index.html#work">← All work</a><span class="pill sm">ML infrastructure · On PyPI</span></div>
+        <h1 class="display">Curriculum<br><i>Guard</i></h1>
+        <p class="lede">An optimizer for data. CurriculumGuard watches how a PyTorch model learns each sample and turns down the ones that hurt, during training, without restarts. Safety checks can roll any change back.</p>
+        <div class="actions"><a class="pill fill lg" href="https://github.com/Shau-19/CurriculumGuard" target="_blank" rel="noopener">Repository ↗</a><a class="pill lg" href="https://pypi.org/project/curriculumguard/" target="_blank" rel="noopener">PyPI ↗</a><a class="pill lg" href="#how">How it works ↓</a></div>
+      </div>
+      <div class="hero-stats"><div class="hs"><b>pip</b><span>install curriculumguard</span></div><div class="hs"><b>1</b><span>new line in your loop</span></div><div class="hs"><b>−12.8%</b><span>harmful weight</span></div><div class="hs"><b>+1.13</b><span>pt early lead</span></div></div>
+    </div>
+  </header>
+
+  <section class="panel paper demo-stage" aria-label="Demo">
+    <div class="media" data-demo="curriculum" data-title="train.py · FashionMNIST, 35% noise"></div>
+    <div class="cap"><span class="label">Replays the published FashionMNIST run epoch by epoch</span><span class="label muted">Mock demo · built from the repository’s own examples</span></div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="problem">
+    <div class="wrap block two">
+      <h2 id="problem" class="say reveal">We tune the model and the optimizer. The data stream just flows in.</h2>
+      <div class="prose reveal"><p>Datasets are noisy, imbalanced and scraped from the web, yet the training loop treats every sample as equally trustworthy. Fixing that usually means a cleaning pass, a restart, or a custom sampler for each project.</p>
+        <p>CurriculumGuard puts data under control inside the loop you already have. It needs one extra line and samples that carry their id.</p></div>
+    </div>
+  </section>
+
+  <section class="panel paper" id="how" aria-labelledby="how-title">
+    <div class="wrap block" style="padding-bottom:0">
+      <span class="label">How it works</span>
+      <h2 id="how-title" class="display reveal" style="margin-top:14px">Step <i>by step</i></h2>
+    </div>
+    <div class="flow" style="padding-bottom:clamp(60px,8vw,110px)">
+      <article class="stepc" style="--c:var(--lavender)"><span class="tag">Signals</span><h3>Observe</h3><p>For every sample: EMA loss, loss variance, prediction entropy, forgetting events and how often it’s been seen.</p></article>
+      <article class="stepc" style="--c:var(--mint)"><span class="tag">Policy</span><h3>Propose</h3><p>A policy turns those signals into new sample weights, for example lowering samples that look like label noise.</p></article>
+      <article class="stepc" style="--c:var(--blue)"><span class="tag">Safety</span><h3>Decide</h3><p>A safety controller accepts or rolls back the change. “Policy proposes. Safety decides.”</p></article>
+      <article class="stepc" style="--c:var(--sun)"><span class="tag">Loop</span><h3>Sample</h3><p>The next batches are drawn with the accepted weights. Your loop doesn’t change.</p></article>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="dec-title">
+    <div class="wrap block">
+      <span class="label">Design decisions</span>
+      <h2 id="dec-title" class="display reveal" style="margin:14px 0 clamp(28px,4vw,50px)">What failed <i>first</i></h2>
+      <div class="decision reveal">
+        <h3 class="display">Advisory <i>vs. authoritative</i></h3>
+        <div><span class="chip was">Tried: Letting the curriculum act directly</span><p>Aggressive re-weighting can make training unstable. Curriculum decisions are only advice; the safety layer has the final say and undoes updates that hurt.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Observe, then <i>act</i></h3>
+        <div><span class="chip was">Tried: One loss threshold to drop “bad” samples</span><p>High loss can mean a hard sample or a wrong label. Five signals separate them: variance points to noise, entropy to shortcut learning, forgetting events to unstable samples.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Grow with <i>the user</i></h3>
+        <div><span class="chip was">Tried: One API for everyone</span><p><code>Curriculum.auto</code> for beginners, options for tuning, <code>custom</code> for named strategies, and <code>from_components</code> for researchers who bring their own policy and safety controller.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="res-title">
+    <div class="wrap block">
+      <span class="label">Results</span>
+      <h2 id="res-title" class="display reveal" style="margin-top:14px">Measured, <i>not estimated</i></h2>
+      <p class="lede" style="max-width:36em;margin-top:18px">Published benchmark: clean validation accuracy with 35% of FashionMNIST labels corrupted. The gains are small and reported as they are.</p>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>Epoch</th><th>Baseline</th><th>CurriculumGuard</th><th>Harmful weight</th></tr></thead><tbody>
+          <tr><td>0</td><td>82.65%</td><td>82.65%</td><td>0.0500</td></tr>
+          <tr><td>1</td><td><b>84.39%</b></td><td>83.92%</td><td>0.0498</td></tr>
+          <tr><td>2</td><td>85.15%</td><td><b>85.78%</b></td><td>0.0495</td></tr>
+          <tr><td>3</td><td>84.96%</td><td><b>86.09%</b> (+1.13)</td><td>0.0492</td></tr>
+          <tr><td>4</td><td>86.10%</td><td><b>86.56%</b></td><td>0.0490</td></tr>
+          <tr><td>5</td><td><b>86.59%</b></td><td>86.13%</td><td>0.0487</td></tr>
+          <tr><td>6</td><td>86.50%</td><td><b>86.89%</b> peak</td><td>0.0438</td></tr>
+          <tr><td>7</td><td><b>86.79%</b></td><td>86.14%</td><td>0.0436</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="lim-title">
+    <div class="wrap block">
+      <span class="label">Limits</span>
+      <h2 id="lim-title" class="display reveal" style="margin-top:14px">Where it <i>falls short</i></h2>
+      <div class="limits">
+        <div class="limit"><b>Small accuracy gains</b><p>Peak 86.9% vs 86.8% on FashionMNIST; the clearer win is the early lead and the harmful-weight cut.</p></div>
+        <div class="limit"><b>Not always ahead</b><p>On the synthetic task the baseline peaked higher (96.6% vs 96.1%), even with a 22.2% harmful-weight cut.</p></div>
+        <div class="limit"><b>Synthetic noise</b><p>Label noise was injected for the benchmarks; real-world noise may behave differently.</p></div>
+        <div class="limit"><b>Needs sample ids</b><p>Your dataset must return an id with each sample so signals can be tracked.</p></div>
+      </div>
+      <div class="stack"><span class="pill">PyTorch</span><span class="pill">Python package on PyPI</span><span class="pill">FashionMNIST</span><span class="pill">MIT licence</span></div>
+    </div>
+  </section>
+
+  <a class="next" href="paper2signal.html" style="--c:var(--lavender)">
+    <span class="label">Next project →</span>
+    <b>Paper2<br><i>Signal</i></b>
+  </a>
+</main>
+
+<footer>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile-row">
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="soc">
+      <a href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="mailto:jainshaurya19@gmail.com">Email ↗</a>
+      <a href="../resume.html">Résumé →</a>
+    </div>
+    <div class="panel mint">
+      <h2 class="display">Evals or it <br><i>didn’t happen.</i></h2>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a><a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a>
+      </nav>
+      <div class="base label"><span>© 2026 Shaurya Jain</span><span>Delhi, India · Open to AI engineering roles</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=27" defer></script>
+<script src="../assets/demos.js?v=27" defer></script>
+</body>
+</html>

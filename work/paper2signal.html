@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper2Signal — Shaurya Jain</title>
+<meta name="description" content="A production-readiness radar for AI research. Four agents read each new ArXiv paper, score how shippable the method is, predict how much buzz it will get, and flag the hidden gems: useful papers nobody is talking about yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=27">
+</head>
+<body>
+
+<div class="strip" aria-label="Open to AI engineering roles">
+  <div class="strip-track" aria-hidden="true"><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span></div>
+</div>
+
+<header class="nav">
+  <div class="bar">
+    <a href="../index.html" class="logo" aria-label="Shaurya Jain, home">SJ</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="pill" href="../index.html#work">Work</a>
+      <a class="pill" href="../index.html#experience">Experience</a>
+      <a class="pill" href="../index.html#proof">Proof</a>
+      <a class="pill" href="../index.html#toolkit">Toolkit</a>
+      <a class="pill" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <button class="plus" type="button" aria-label="Open menu" aria-expanded="false">+</button>
+      <a class="pill fill" href="../resume.html">Résumé</a>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a><a href="../index.html#writing">Writing</a><a href="../index.html#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <header class="panel case-hero" style="--c:var(--lavender)">
+    <div class="wrap">
+      <div>
+        <div class="crumbs"><a class="pill sm" href="../index.html#work">← All work</a><span class="pill sm">Multi-agent · Research tooling</span></div>
+        <h1 class="display">Paper2<br><i>Signal</i></h1>
+        <p class="lede">A production-readiness radar for AI research. Four agents read each new ArXiv paper, score how shippable the method is, predict how much buzz it will get, and flag the hidden gems: useful papers nobody is talking about yet.</p>
+        <div class="actions"><a class="pill fill lg" href="https://github.com/Shau-19/Paper2Signal" target="_blank" rel="noopener">Repository ↗</a><a class="pill lg" href="#how">How it works ↓</a></div>
+      </div>
+      <div class="hero-stats"><div class="hs"><b>4</b><span>agents in LangGraph</span></div><div class="hs"><b>1.5B</b><span>GRPO hype model</span></div><div class="hs"><b>0.97</b><span>MRR@5 retrieval</span></div><div class="hs"><b>2.3 s</b><span>to first token</span></div></div>
+    </div>
+  </header>
+
+  <section class="panel paper demo-stage" aria-label="Demo">
+    <div class="media" data-demo="paper2signal" data-title="paper2signal · research app" data-video="../media/paper2signal.mp4"></div>
+    <div class="cap"><span class="label">Analyze, Today and Deep chat: click a tab to jump to it</span><span class="label muted">Mock demo · built from the repository’s own examples</span></div>
+  </section>
+
+  <section class="panel paper demo-stage" aria-label="Deep chat demo">
+    <div class="cap" style="margin:0 auto 18px"><h2 class="display" style="font-size:clamp(44px,5.4vw,84px)">Chat with <i>the paper</i></h2></div>
+    <div class="media" data-demo="paper2signal" data-title="paper2signal · deep chat" data-start="2" data-only></div>
+    <div class="cap"><span class="label">Each answer cites its section, and the passage lights up in the PDF</span><span class="label muted">Mock demo · built from the repository’s own examples</span></div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="problem">
+    <div class="wrap block two">
+      <h2 id="problem" class="say reveal">Hundreds of AI papers a day. Which ones are worth building with?</h2>
+      <div class="prose reveal"><p>Engineers can’t read every ArXiv paper, and stars or tweets only tell you what is already popular. I wanted something that reads the paper the way an engineer would: is there code, does it fit a real stack, what does it cost to run, and is the excitement earned?</p>
+        <p>Paper2Signal scrapes the day’s submissions, scores each paper for production use, predicts community hype with a model I fine-tuned with reinforcement learning, and lets you chat with the full PDF with page-level citations.</p></div>
+    </div>
+  </section>
+
+  <section class="panel paper" id="how" aria-labelledby="how-title">
+    <div class="wrap block" style="padding-bottom:0">
+      <span class="label">How it works</span>
+      <h2 id="how-title" class="display reveal" style="margin-top:14px">Step <i>by step</i></h2>
+    </div>
+    <div class="flow" style="padding-bottom:clamp(60px,8vw,110px)">
+      <article class="stepc" style="--c:var(--lavender)"><span class="tag">Every 6 h</span><h3>Scrape and embed</h3><p>The day’s cs.LG, cs.AI and cs.CL papers are pulled from ArXiv, embedded with MiniLM, clustered and stored in ChromaDB.</p></article>
+      <article class="stepc" style="--c:var(--mint)"><span class="tag">Agent 1</span><h3>Classifier</h3><p>Reads the abstract: domain, task type, whether code exists. Typed output into the shared LangGraph state.</p></article>
+      <article class="stepc" style="--c:var(--blue)"><span class="tag">Agent 2</span><h3>Scorer</h3><p>Scores production readiness: latency, cost, adoption effort. DeepSeek, with R1-Distill and Groq as fallbacks, then a calibration layer.</p></article>
+      <article class="stepc" style="--c:var(--sun)"><span class="tag">Agent 3</span><h3>Scribe</h3><p>Writes the two-sentence brief and stack fit. The action (Skip → Adopt) is set by a fixed rule on the score, not by the LLM.</p></article>
+      <article class="stepc" style="--c:var(--ember)"><span class="tag">Agent 4</span><h3>Sentinel</h3><p>A Qwen2.5-1.5B model I trained with GRPO predicts hype 0–10. Production ≥ 7 with hype ≤ 4 makes a hidden gem.</p></article>
+      <article class="stepc" style="--c:var(--paper)"><span class="tag">RAG</span><h3>Deep chat</h3><p>Index the full PDF, then ask. A planner, BM25 + dense retrieval and a cross-encoder reranker answer with page citations.</p></article>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="dec-title">
+    <div class="wrap block">
+      <span class="label">Design decisions</span>
+      <h2 id="dec-title" class="display reveal" style="margin:14px 0 clamp(28px,4vw,50px)">What failed <i>first</i></h2>
+      <div class="decision reveal">
+        <h3 class="display">One prompt <i>wasn’t enough</i></h3>
+        <div><span class="chip was">Tried: Asking one model to classify, score, write and predict hype</span><p>A single call gave generic, uncalibrated output. I split the job into four agents, each with one responsibility, a model suited to it and its own guardrails, joined by a typed LangGraph state so one agent’s failure can’t corrupt the run.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">GRPO, <i>not SFT</i></h3>
+        <div><span class="chip was">Tried: Supervised fine-tuning on hype scores</span><p>SFT on a numeric label collapsed to the mean: everything scored 5–6, because hedging minimises the loss. GRPO rewards one answer relative to the others for the same paper, which forces the model to tell high from low.</p><p>Two rewards ran together: score accuracy, and a grounding reward that penalises reasons with little overlap with the abstract. I stopped at step 230 when KL divergence passed 0.35 and the grounding reward saturated, early signs of reward hacking.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Rules on top of <i>the model</i></h3>
+        <div><span class="chip was">Tried: A theory paper with no experiments still scored 4</span><p>The tuned model recognised patterns but was miscalibrated at the edges. Four deterministic correction rules fix that without retraining, the way production ranking systems put a calibration layer over a learned model.</p><p>The cost is documented too: the rule that floors “infra + code” at 7 made a safety paper score 8 when 5–7 was expected.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">No guess is <i>better</i></h3>
+        <div><span class="chip was">Tried: Falling back to a generic LLM for hype</span><p>Every other agent has a fallback chain. The Sentinel deliberately doesn’t: a generic LLM asked for hype returns mid-range noise, so the system says “unavailable” instead of showing a confident fake number.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Keywords <i>still matter</i></h3>
+        <div><span class="chip was">Tried: Dense-only retrieval missed exact method names</span><p>Asking about a specific method returned a semantically similar but wrong section. BM25 over the whole paper, fused with dense search and reranked by a cross-encoder, fixed it: 27 of 64 top passages were found only by BM25.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="res-title">
+    <div class="wrap block">
+      <span class="label">Results</span>
+      <h2 id="res-title" class="display reveal" style="margin-top:14px">Measured, <i>not estimated</i></h2>
+      <p class="lede" style="max-width:36em;margin-top:18px">From the repository’s own evaluation scripts. Sets are small and hand-built; numbers are reported as measured.</p>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>What</th><th>Before</th><th>After</th></tr></thead><tbody>
+          <tr><td>Catalogue retrieval P@5 (20 questions, blind-labelled)</td><td>0.41 dense</td><td><b>0.53</b> hybrid</td></tr>
+          <tr><td>MRR@5</td><td>0.86</td><td><b>0.97</b></td></tr>
+          <tr><td>nDCG@5</td><td>0.72</td><td><b>0.90</b></td></tr>
+          <tr><td>Deep-chat passage relevance (cross-encoder, 8 questions)</td><td>0.42</td><td><b>0.50</b></td></tr>
+          <tr><td>PDF re-index, 99 pages</td><td>435 s</td><td><b>119 s</b></td></tr>
+          <tr><td>First deep-chat answer after startup</td><td>20 s</td><td><b>2.3 s</b> to first token</td></tr>
+        </tbody></table></div>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>Paper</th><th>Expected hype</th><th>Sentinel</th><th></th></tr></thead><tbody>
+          <tr><td>LoRA</td><td>7–9</td><td>8.0</td><td><span class="y">✓</span></td></tr>
+          <tr><td>FlashAttention</td><td>7–9</td><td>9.0</td><td><span class="y">✓</span></td></tr>
+          <tr><td>Mamba</td><td>7–9</td><td>9.0</td><td><span class="y">✓</span></td></tr>
+          <tr><td>DeepSeek-R1 style</td><td>8–10</td><td>8.0</td><td><span class="y">✓</span></td></tr>
+          <tr><td>Theory, no code</td><td>1–3</td><td>3.0</td><td><span class="y">✓</span></td></tr>
+          <tr><td>Over-hyped, no implementation</td><td>2–5</td><td>2.0</td><td><span class="y">✓</span></td></tr>
+          <tr><td>Safety paper with code</td><td>5–7</td><td>8.0</td><td><span class="n">✕ miss</span></td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="lim-title">
+    <div class="wrap block">
+      <span class="label">Limits</span>
+      <h2 id="lim-title" class="display reveal" style="margin-top:14px">Where it <i>falls short</i></h2>
+      <div class="limits">
+        <div class="limit"><b>Single user, local</b><p>No accounts yet. Saved papers live in the browser; I removed a fake profile page rather than ship it.</p></div>
+        <div class="limit"><b>Scoring is on demand</b><p>The daily scrape ingests and clusters; the four agents run per paper or in a batch job.</p></div>
+        <div class="limit"><b>Small eval sets</b><p>Retrieval and hype numbers come from sets I built by hand, not a public benchmark.</p></div>
+        <div class="limit"><b>Heuristic PDF structure</b><p>Headings and tables are rebuilt with rules, checked on a 99-page survey and a 23-page paper.</p></div>
+      </div>
+      <div class="stack"><span class="pill">LangGraph</span><span class="pill">Groq gpt-oss-120b</span><span class="pill">DeepSeek</span><span class="pill">Qwen2.5-1.5B + LoRA</span><span class="pill">TRL GRPO</span><span class="pill">Unsloth</span><span class="pill">ChromaDB</span><span class="pill">BM25</span><span class="pill">Cross-encoder</span><span class="pill">FastAPI</span><span class="pill">SQLite</span><span class="pill">React 19 + Vite</span><span class="pill">three.js</span></div>
+    </div>
+  </section>
+
+  <a class="next" href="analyst.html" style="--c:var(--mint)">
+    <span class="label">Next project →</span>
+    <b>AI Business <i>Analyst</i></b>
+  </a>
+</main>
+
+<footer>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile-row">
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="soc">
+      <a href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="mailto:jainshaurya19@gmail.com">Email ↗</a>
+      <a href="../resume.html">Résumé →</a>
+    </div>
+    <div class="panel mint">
+      <h2 class="display">Evals or it <br><i>didn’t happen.</i></h2>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a><a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a>
+      </nav>
+      <div class="base label"><span>© 2026 Shaurya Jain</span><span>Delhi, India · Open to AI engineering roles</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=27" defer></script>
+<script src="../assets/demos.js?v=27" defer></script>
+</body>
+</html>

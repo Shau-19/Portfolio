@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veritas AI — Shaurya Jain</title>
+<meta name="description" content="From raw data to a hosted fine-tuned model in four steps, for someone who has never fine-tuned anything: curate, train, evaluate, host. It picks the LoRA / QLoRA settings and the training backend for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=27">
+</head>
+<body>
+
+<div class="strip" aria-label="Open to AI engineering roles">
+  <div class="strip-track" aria-hidden="true"><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span></div>
+</div>
+
+<header class="nav">
+  <div class="bar">
+    <a href="../index.html" class="logo" aria-label="Shaurya Jain, home">SJ</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="pill" href="../index.html#work">Work</a>
+      <a class="pill" href="../index.html#experience">Experience</a>
+      <a class="pill" href="../index.html#proof">Proof</a>
+      <a class="pill" href="../index.html#toolkit">Toolkit</a>
+      <a class="pill" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <button class="plus" type="button" aria-label="Open menu" aria-expanded="false">+</button>
+      <a class="pill fill" href="../resume.html">Résumé</a>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a><a href="../index.html#writing">Writing</a><a href="../index.html#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <header class="panel case-hero" style="--c:var(--blue)">
+    <div class="wrap">
+      <div>
+        <div class="crumbs"><a class="pill sm" href="../index.html#work">← All work</a><span class="pill sm">Fine-tuning platform · LLMOps</span></div>
+        <h1 class="display">Veritas <i>AI</i></h1>
+        <p class="lede">From raw data to a hosted fine-tuned model in four steps, for someone who has never fine-tuned anything: curate, train, evaluate, host. It picks the LoRA / QLoRA settings and the training backend for you.</p>
+        <div class="actions"><a class="pill fill lg" href="https://github.com/Shau-19/Veritas-AI" target="_blank" rel="noopener">Repository ↗</a><a class="pill lg" href="#how">How it works ↓</a></div>
+      </div>
+      <div class="hero-stats"><div class="hs"><b>98.7%</b><span>dataset quality</span></div><div class="hs"><b>1.7%</b><span>near-duplicates</span></div><div class="hs"><b>3.71×</b><span>faster grading</span></div><div class="hs"><b>2 h</b><span>hard GPU timeout</span></div></div>
+    </div>
+  </header>
+
+  <section class="panel paper demo-stage" aria-label="Demo">
+    <div class="media" data-demo="veritas" data-title="veritas · new fine-tune" data-video="../media/veritas.mp4"></div>
+    <div class="cap"><span class="label">All four stages, labelled with what has and hasn’t been run live</span><span class="label muted">Mock demo · built from the repository’s own examples</span></div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="problem">
+    <div class="wrap block two">
+      <h2 id="problem" class="say reveal">Fine-tuning is easy to start and hard to finish.</h2>
+      <div class="prose reveal"><p>Making a dataset, choosing LoRA settings, renting a GPU, watching a run for hours, then proving the new model is actually better: each step has its own tools and its own way to fail. Most people stop at “the notebook ran”.</p>
+        <p>Veritas puts the whole loop behind one FastAPI gateway and a Next.js UI, with long GPU jobs isolated from the API and the bill protected by automatic teardown.</p></div>
+    </div>
+  </section>
+
+  <section class="panel paper" id="how" aria-labelledby="how-title">
+    <div class="wrap block" style="padding-bottom:0">
+      <span class="label">How it works</span>
+      <h2 id="how-title" class="display reveal" style="margin-top:14px">Step <i>by step</i></h2>
+    </div>
+    <div class="flow" style="padding-bottom:clamp(60px,8vw,110px)">
+      <article class="stepc" style="--c:var(--lavender)"><span class="tag">Validated</span><h3>Curate</h3><p>Generates training rows, removes near-duplicates, checks diversity and audits quality.</p></article>
+      <article class="stepc" style="--c:var(--mint)"><span class="tag">Colab validated</span><h3>Train</h3><p>LoRA / QLoRA with Unsloth. Colab, RunPod and local backends behind one interface.</p></article>
+      <article class="stepc" style="--c:var(--blue)"><span class="tag">SSE</span><h3>Stream</h3><p>Logs and loss stream to the browser over Server-Sent Events while Celery workers do the work.</p></article>
+      <article class="stepc" style="--c:var(--sun)"><span class="tag">3.71× faster</span><h3>Evaluate</h3><p>ROUGE, token match, semantic similarity and an LLM judge, graded concurrently.</p></article>
+      <article class="stepc" style="--c:var(--ember)"><span class="tag">Not yet run live</span><h3>Host</h3><p>AWS SageMaker deploy, invoke and terminate.</p></article>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="dec-title">
+    <div class="wrap block">
+      <span class="label">Design decisions</span>
+      <h2 id="dec-title" class="display reveal" style="margin:14px 0 clamp(28px,4vw,50px)">What failed <i>first</i></h2>
+      <div class="decision reveal">
+        <h3 class="display">SSE over <i>WebSockets</i></h3>
+        <div><span class="chip was">Tried: A bidirectional socket for one-way logs</span><p>Training telemetry only flows one way. Server-Sent Events run over plain HTTP, pass corporate firewalls, reconnect on their own in the browser, and don’t make the gateway hold socket state.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Isolate the <i>GPU work</i></h3>
+        <div><span class="chip was">Tried: Training inside the HTTP request</span><p>Fine-tuning runs from ten minutes to hours. Celery workers keep the API responsive, and because each worker is its own process, an out-of-memory crash takes down that job, not the gateway.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Always <i>tear down</i></h3>
+        <div><span class="chip was">Tried: GPUs billing by the second</span><p>Every provisioning task sits in a try / finally block, so teardown runs on success, cancel, error or timeout, with a 2-hour hard limit for runaway jobs.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Sign the <i>callbacks</i></h3>
+        <div><span class="chip was">Tried: Workers on hosts with no fixed IP</span><p>IP allow-lists don’t work for ephemeral GPU pods. Each job gets an HMAC-SHA256 token from its job id and the server secret, and the callback endpoint checks it.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">One interface, <i>many GPUs</i></h3>
+        <div><span class="chip was">Tried: Provider code spread across the API</span><p>A <code>BaseTrainer</code> strategy with start, stop and status. A new provider is one subclass; the routes don’t change.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="res-title">
+    <div class="wrap block">
+      <span class="label">Results</span>
+      <h2 id="res-title" class="display reveal" style="margin-top:14px">Measured, <i>not estimated</i></h2>
+      <p class="lede" style="max-width:36em;margin-top:18px">Status is taken from the repository’s own table. What hasn’t been run against live infrastructure is marked as such, mainly because of GPU and cloud cost during development.</p>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>Stage</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+          <tr><td>Curate</td><td><span class="y">Validated</span></td><td>98.7% quality, 1.7% near-duplicates on a 60-row run against the live OpenAI API</td></tr>
+          <tr><td>Train · Colab</td><td><span class="y">Validated</span></td><td>End to end with the live backend and Celery / Redis queue</td></tr>
+          <tr><td>Train · RunPod</td><td><span class="n">Mocked only</span></td><td>Implemented; no live API key yet</td></tr>
+          <tr><td>Train · local</td><td><span class="n">Not run</span></td><td>Implemented; not run on a full GPU job</td></tr>
+          <tr><td>Evaluate</td><td><span class="y">Scoring real</span></td><td>3.71× (73% less latency) on 15 live calls; tuned-model answers still mocked</td></tr>
+          <tr><td>Host · SageMaker</td><td><span class="n">Not run live</span></td><td>Full lifecycle implemented</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="lim-title">
+    <div class="wrap block">
+      <span class="label">Limits</span>
+      <h2 id="lim-title" class="display reveal" style="margin-top:14px">Where it <i>falls short</i></h2>
+      <div class="limits">
+        <div class="limit"><b>Evaluation input is mocked</b><p>The “fine-tuned” answers come from the same LLM with a different prompt until a backend submits real outputs.</p></div>
+        <div class="limit"><b>Live GPUs untested</b><p>RunPod and local training are built but haven’t run real jobs.</p></div>
+        <div class="limit"><b>Hosting not exercised</b><p>SageMaker has never run with real AWS credentials; RunPod serving isn’t built.</p></div>
+        <div class="limit"><b>Colab is manual</b><p>The user runs a generated notebook, which reports back through an ngrok tunnel in local development.</p></div>
+      </div>
+      <div class="stack"><span class="pill">FastAPI</span><span class="pill">Pydantic</span><span class="pill">JWT</span><span class="pill">SQLAlchemy asyncpg</span><span class="pill">PostgreSQL</span><span class="pill">Celery</span><span class="pill">Redis</span><span class="pill">Unsloth</span><span class="pill">PEFT LoRA / QLoRA</span><span class="pill">asyncio</span><span class="pill">AWS SageMaker</span><span class="pill">Next.js</span><span class="pill">Docker Compose</span></div>
+    </div>
+  </section>
+
+  <a class="next" href="factcheck.html" style="--c:var(--ember)">
+    <span class="label">Next project →</span>
+    <b>Fake News <i>Checker</i></b>
+  </a>
+</main>
+
+<footer>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile-row">
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="soc">
+      <a href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="mailto:jainshaurya19@gmail.com">Email ↗</a>
+      <a href="../resume.html">Résumé →</a>
+    </div>
+    <div class="panel mint">
+      <h2 class="display">Evals or it <br><i>didn’t happen.</i></h2>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a><a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a>
+      </nav>
+      <div class="base label"><span>© 2026 Shaurya Jain</span><span>Delhi, India · Open to AI engineering roles</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=27" defer></script>
+<script src="../assets/demos.js?v=27" defer></script>
+</body>
+</html>

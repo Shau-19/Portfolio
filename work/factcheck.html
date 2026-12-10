@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake News Checker — Shaurya Jain</title>
+<meta name="description" content="Forward a claim on WhatsApp and get a verdict with sources: in a fraction of a second when the model is sure, and with web evidence and a contradiction check when it isn’t. English and Hindi, one model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=27">
+</head>
+<body>
+
+<div class="strip" aria-label="Open to AI engineering roles">
+  <div class="strip-track" aria-hidden="true"><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span><span>Open to AI engineering roles<b>✦</b>Recently: Technical Intern at Signzy<b>✦</b>Before that: AI Engineer intern at Tata Electronics<b>✦</b>Currently debugging: probably the data<b>✦</b></span></div>
+</div>
+
+<header class="nav">
+  <div class="bar">
+    <a href="../index.html" class="logo" aria-label="Shaurya Jain, home">SJ</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="pill" href="../index.html#work">Work</a>
+      <a class="pill" href="../index.html#experience">Experience</a>
+      <a class="pill" href="../index.html#proof">Proof</a>
+      <a class="pill" href="../index.html#toolkit">Toolkit</a>
+      <a class="pill" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <button class="plus" type="button" aria-label="Open menu" aria-expanded="false">+</button>
+      <a class="pill fill" href="../resume.html">Résumé</a>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a><a href="../index.html#writing">Writing</a><a href="../index.html#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <header class="panel case-hero" style="--c:var(--ember)">
+    <div class="wrap">
+      <div>
+        <div class="crumbs"><a class="pill sm" href="../index.html#work">← All work</a><span class="pill sm">Misinformation · Deployed on WhatsApp</span></div>
+        <h1 class="display">Fake News <i>Checker</i></h1>
+        <p class="lede">Forward a claim on WhatsApp and get a verdict with sources: in a fraction of a second when the model is sure, and with web evidence and a contradiction check when it isn’t. English and Hindi, one model.</p>
+        <div class="actions"><a class="pill fill lg" href="https://github.com/Shau-19/Whatsapp_Fake_News_Checker" target="_blank" rel="noopener">Repository ↗</a><a class="pill lg" href="#how">How it works ↓</a></div>
+      </div>
+      <div class="hero-stats"><div class="hs"><b>142K</b><span>training rows</span></div><div class="hs"><b>96.03%</b><span>val. accuracy</span></div><div class="hs"><b>0.2 s</b><span>fast path</span></div><div class="hs"><b>8</b><span>search queries</span></div></div>
+    </div>
+  </header>
+
+  <section class="panel paper demo-stage" aria-label="Demo">
+    <div class="media" data-demo="factcheck" data-title="WhatsApp · fact check" data-video="../media/factcheck.mp4"></div>
+    <div class="cap"><span class="label">A confident claim, a borderline one that needs the web, and a Hindi claim</span><span class="label muted">Mock demo · built from the repository’s own examples</span></div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="problem">
+    <div class="wrap block two">
+      <h2 id="problem" class="say reveal">Misinformation spreads in chats, not on fact-check sites.</h2>
+      <div class="prose reveal"><p>People forward claims on WhatsApp, often in Hindi, and nobody opens a fact-checking website mid-conversation. The checker had to live in the chat, answer fast, and show its sources when the answer isn’t obvious.</p>
+        <p>The design question was when to spend time. Searching the web for every message is slow; trusting a classifier for everything is wrong too often.</p></div>
+    </div>
+  </section>
+
+  <section class="panel paper" id="how" aria-labelledby="how-title">
+    <div class="wrap block" style="padding-bottom:0">
+      <span class="label">How it works</span>
+      <h2 id="how-title" class="display reveal" style="margin-top:14px">Step <i>by step</i></h2>
+    </div>
+    <div class="flow" style="padding-bottom:clamp(60px,8vw,110px)">
+      <article class="stepc" style="--c:var(--lavender)"><span class="tag">&lt;0.25 s</span><h3>Classify</h3><p>XLM-RoBERTa-base, fine-tuned on 142K English and Hindi rows (WELFake, IFND, Hindi news), reads the claim.</p></article>
+      <article class="stepc" style="--c:var(--mint)"><span class="tag">Fast path</span><h3>Route</h3><p>At least 85% sure either way: answer now. Anything in between goes to the evidence path.</p></article>
+      <article class="stepc" style="--c:var(--blue)"><span class="tag">8 queries</span><h3>Search</h3><p>The claim becomes 8 queries aimed at fact-checks, Wikipedia, recent news and .gov / .edu sources.</p></article>
+      <article class="stepc" style="--c:var(--sun)"><span class="tag">Parallel</span><h3>Scrape</h3><p>Firecrawl in parallel, with a BeautifulSoup fallback; social and shopping pages are filtered out.</p></article>
+      <article class="stepc" style="--c:var(--ember)"><span class="tag">NLI</span><h3>Reason</h3><p>xlm-roberta-large-xnli scores whether each source supports or contradicts the claim.</p></article>
+      <article class="stepc" style="--c:var(--paper)"><span class="tag">~11 s total</span><h3>Explain</h3><p>Gemini 2.0 Flash writes the WhatsApp reply, with Groq Llama 3.3 as a fallback.</p></article>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="dec-title">
+    <div class="wrap block">
+      <span class="label">Design decisions</span>
+      <h2 id="dec-title" class="display reveal" style="margin:14px 0 clamp(28px,4vw,50px)">What failed <i>first</i></h2>
+      <div class="decision reveal">
+        <h3 class="display">One model, <i>two languages</i></h3>
+        <div><span class="chip was">Tried: Language detection plus two separate models</span><p>The first version detected the language and sent the claim to one of two models. Detection was unstable and the ensemble picked up keyword bias. One multilingual XLM-RoBERTa maps English and Hindi into the same space, and the old models no longer use any memory.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Spend time <i>only when unsure</i></h3>
+        <div><span class="chip was">Tried: Searching the web for every claim</span><p>A confidence gate answers confident claims in about 0.2 s and sends only borderline ones to the ~11 s evidence path.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Check for <i>contradiction</i></h3>
+        <div><span class="chip was">Tried: Treating “similar text” as support</span><p>A source that mentions the right names can still disprove the claim. An NLI model scores support and contradiction, so “Murmu is the US President” is caught by a source naming a different US President.</p></div>
+      </div>
+      <div class="decision reveal">
+        <h3 class="display">Never go <i>silent</i></h3>
+        <div><span class="chip was">Tried: One LLM provider for the final reply</span><p>If Gemini fails, Groq’s Llama 3.3 writes the explanation, so users still get an answer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="res-title">
+    <div class="wrap block">
+      <span class="label">Results</span>
+      <h2 id="res-title" class="display reveal" style="margin-top:14px">Measured, <i>not estimated</i></h2>
+      <p class="lede" style="max-width:36em;margin-top:18px">From the repository’s v2.0 evaluation (February 2026). The verification figures come from a small set of zero-shot benchmark claims.</p>
+      <div class="table-wrap"><table class="dtable"><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>
+          <tr><td>Validation accuracy, 142K aligned train / val split</td><td><b>96.03%</b></td></tr>
+          <tr><td>Verification, classifier alone (zero-shot claims)</td><td><b>80%</b></td></tr>
+          <tr><td>Verification, full hybrid pipeline (same claims)</td><td><b>100%</b></td></tr>
+          <tr><td>Latency, fast path</td><td><b>~0.2 s</b></td></tr>
+          <tr><td>Latency, evidence path</td><td><b>~11 s</b></td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel paper" aria-labelledby="lim-title">
+    <div class="wrap block">
+      <span class="label">Limits</span>
+      <h2 id="lim-title" class="display reveal" style="margin-top:14px">Where it <i>falls short</i></h2>
+      <div class="limits">
+        <div class="limit"><b>Small verification set</b><p>The 80% and 100% figures come from a handful of benchmark claims, not a large test set.</p></div>
+        <div class="limit"><b>Evidence path is slow</b><p>Around 11 seconds when the web has to be checked.</p></div>
+        <div class="limit"><b>Paid APIs</b><p>Search, Firecrawl and the LLM explanation depend on external API keys.</p></div>
+        <div class="limit"><b>Large weights</b><p>The fine-tuned model is 1.1 GB and is downloaded separately, not stored in the repo.</p></div>
+      </div>
+      <div class="stack"><span class="pill">XLM-RoBERTa-base</span><span class="pill">xlm-roberta-large-xnli</span><span class="pill">PyTorch</span><span class="pill">Hugging Face</span><span class="pill">Firecrawl</span><span class="pill">BeautifulSoup4</span><span class="pill">Gemini 2.0 Flash</span><span class="pill">Groq Llama 3.3</span><span class="pill">FastAPI</span><span class="pill">WhatsApp Business API</span></div>
+    </div>
+  </section>
+
+  <a class="next" href="curriculumguard.html" style="--c:var(--sun)">
+    <span class="label">Next project →</span>
+    <b>Curriculum<br><i>Guard</i></b>
+  </a>
+</main>
+
+<footer>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile-row">
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+      <span class="tile" style="--c:var(--ember)">Thanks for reading</span><span class="tile dot" style="--c:var(--violet)">SJ</span><span class="tile i" style="--c:var(--blue)">May your loss go down</span><span class="tile dot" style="--c:var(--violet)">SJ</span>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="soc">
+      <a href="https://github.com/Shau-19" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shaurya-jain-962aba326/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://medium.com/@jainshaurya19" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="mailto:jainshaurya19@gmail.com">Email ↗</a>
+      <a href="../resume.html">Résumé →</a>
+    </div>
+    <div class="panel mint">
+      <h2 class="display">Evals or it <br><i>didn’t happen.</i></h2>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a><a href="paper2signal.html">Paper2Signal</a><a href="analyst.html">AI Business Analyst</a><a href="veritas.html">Veritas AI</a><a href="factcheck.html">Fake News Checker</a><a href="curriculumguard.html">CurriculumGuard</a>
+      </nav>
+      <div class="base label"><span>© 2026 Shaurya Jain</span><span>Delhi, India · Open to AI engineering roles</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=27" defer></script>
+<script src="../assets/demos.js?v=27" defer></script>
+</body>
+</html>
