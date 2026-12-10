@@ -211,6 +211,7 @@
   .tiles { padding: clamp(40px, 6vw, 80px) 0; overflow: hidden; }
   .tile-row { display: flex; align-items: center; width: max-content; gap: 14px; margin-bottom: 14px; animation: slide 60s linear infinite; }
   .tile-row.rev { animation-direction: reverse; animation-duration: 70s; }
+  .tile-row.js-scroll { animation: none; will-change: transform; }
   .tile { flex: none; background: var(--c); color: var(--carbon); border-radius: 26px; padding: 6px clamp(18px, 2.4vw, 34px) 0; font: 400 clamp(40px, 9vw, 150px)/1.02 var(--display); text-transform: uppercase; white-space: nowrap; }
   .tile.i { font-style: italic; }
   .tile.dot { width: clamp(120px, 14vw, 210px); aspect-ratio: 1; border-radius: 50%; padding: 0; display: grid; place-items: center; font-size: clamp(48px, 6vw, 90px); color: var(--paper); align-self: center; }

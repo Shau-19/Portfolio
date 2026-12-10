@@ -74,6 +74,30 @@
     draw();
   }
 
+  /* Tile marquees: driven by scroll (rows slide in opposite directions as you scroll),
+     eased so they glide, plus a slow drift so they never look frozen */
+  const rows = $$('.tile-row');
+  if (rows.length && !reduceMotion) {
+    const state = rows.map((el, i) => ({ el, dir: el.classList.contains('rev') ? 1 : -1, cur: scrollY, seen: false, phase: i * 0.37 }));
+    state.forEach(s => s.el.classList.add('js-scroll'));
+    const seenObs = new IntersectionObserver(es => es.forEach(e => { const s = state.find(x => x.el === e.target); if (s) s.seen = e.isIntersecting; }));
+    state.forEach(s => seenObs.observe(s.el));
+    const t0 = performance.now();
+    const loop = now => {
+      const t = (now - t0) / 1000;
+      for (const s of state) {
+        if (!s.seen) { s.cur = scrollY; continue; }
+        s.cur += (scrollY - s.cur) * 0.1;               // eased scroll position
+        const half = s.el.scrollWidth / 2 || 1;          // each row holds two copies of its tiles
+        const pos = s.cur * 0.55 + t * 18 + half * s.phase;
+        const m = ((pos % half) + half) % half;
+        s.el.style.transform = `translate3d(${s.dir < 0 ? -m : m - half}px, 0, 0)`;
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
   /* Print button on the résumé page */
   $$('[data-print]').forEach(b => b.addEventListener('click', () => print()));
 
