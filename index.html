@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:opsz,wght@14..32,500..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=30">
+<link rel="stylesheet" href="assets/site.css?v=31">
 </head>
 <body>
 
@@ -44,11 +44,11 @@
   <!-- ============ HERO + STATEMENT (sky panel) ============ -->
   <div class="panel sky">
     <section class="hero" aria-labelledby="hero-title">
-      <canvas id="gl" aria-hidden="true"></canvas>
       <div class="hero-inner wrap">
-        <h1 id="hero-title" class="display"><span class="l1">AI that shows</span> <span class="rot" aria-hidden="true"><i>its work.</i></span><span class="sr-only">its work.</span></h1>
-        <p class="hello">I’m Shaurya Jain<em>.</em></p>
-        <p class="sub">Every system I build cites its sources, checks what the model says before anyone sees it, and ships with the evals to prove it.</p>
+        <p class="label kicker">Delhi, India · Open to AI engineering roles</p>
+        <h1 id="hero-title" class="display name">Shaurya <i>Jain</i></h1>
+        <p class="role"><span class="sr-only">AI Engineer</span><span class="rot" aria-hidden="true"><i>AI Engineer</i></span></p>
+        <p class="sub">I build AI that shows its work: it cites its sources, checks what the model says before anyone sees it, and ships with the evals to prove it.</p>
         <p class="cooking"><span class="q90" aria-hidden="true">✓</span><span>LLMs are always confident. <b>My job is making them correct.</b></span></p>
         <div class="hero-ctas">
           <a class="pill fill lg" href="#work">See the work ↘</a>
@@ -408,182 +408,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=30" defer></script>
-<script src="assets/demos.js?v=30" defer></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module">
-/* Hero 3D: a data pipeline drawn as a diagram. A lattice of nodes and links sweeps behind the title;
-   packets of data flow along it, outputs drift out of spec (ember), and a violet eval ring travels the
-   pipe checking them back in. */
-import * as THREE from 'three';
-
-const canvas = document.getElementById('gl');
-const hero = canvas.parentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xdceeff, 20, 34);
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-camera.position.set(0, 0, 26);
-
-const BLUE = new THREE.Color(0x2f8cf5), OK = new THREE.Color(0x5c4ade), BAD = new THREE.Color(0xfb4903);
-const rig = new THREE.Group(); scene.add(rig);
-const tilt = new THREE.Group(); rig.add(tilt);
-
-/* ---- the pipe's path: an S that enters bottom-left and leaves top-right ---- */
-const curve = new THREE.CatmullRomCurve3([
-  [-17, -4.5, -3], [-11, -6.5, 0], [-6, -3.2, 2], [-6.8, 2.4, 0.5], [-2.6, 4.8, -1.5],
-  [1.4, 1.6, 0], [0, -2.6, 2], [4.6, -5.2, 1], [9.4, -2.2, -0.5], [11.2, 3, -1.5], [17, 7, -3],
-].map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.5);
-
-const M = 120, K = 10, RAD = 1.25, TWIST = 0.09;
-const frames = curve.computeFrenetFrames(M - 1, false);
-const nodes = [];
-for (let i = 0; i < M; i++) {
-  const u = i / (M - 1), c = curve.getPointAt(u);
-  for (let j = 0; j < K; j++) {
-    const th = (j / K) * Math.PI * 2 + i * TWIST;
-    const dir = frames.normals[i].clone().multiplyScalar(Math.cos(th)).addScaledVector(frames.binormals[i], Math.sin(th));
-    nodes.push({ i, j, u, dir, home: c.clone().addScaledVector(dir, RAD), pos: c.clone(), off: new THREE.Vector3(), target: new THREE.Vector3(), flagged: false, inked: false, pop: 0, hoop: i % 4 === 0 });
-  }
-}
-const at = (i, j) => nodes[i * K + ((j % K) + K) % K];
-
-const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), nodes.length);
-nodes.forEach((n, k) => dots.setColorAt(k, BLUE));
-tilt.add(dots);
-
-/* links: along the pipe (every lane) and hoops every 4th ring */
-const E = [];
-for (let i = 0; i < M; i++) for (let j = 0; j < K; j++) {
-  if (i < M - 1) E.push([i * K + j, (i + 1) * K + j]);
-  if (i % 4 === 0) E.push([i * K + j, i * K + (j + 1) % K]);
-}
-const edgePos = new Float32Array(E.length * 6);
-const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
-tilt.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x2f8cf5, transparent: true, opacity: 0.42 })));
-
-/* data packets riding the lanes */
-const P = 46;
-const packets = Array.from({ length: P }, () => ({ j: (Math.random() * K) | 0, u: Math.random(), speed: 0.05 + Math.random() * 0.05 }));
-const packMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: 0x000000 }), P);
-tilt.add(packMesh);
-
-/* the eval ring */
-const ring = new THREE.Mesh(new THREE.TorusGeometry(RAD * 1.45, 0.05, 10, 80), new THREE.MeshBasicMaterial({ color: OK }));
-const ringDisc = new THREE.Mesh(new THREE.CircleGeometry(RAD * 1.45, 64), new THREE.MeshBasicMaterial({ color: OK, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }));
-tilt.add(ring, ringDisc);
-const Z = new THREE.Vector3(0, 0, 1);
-
-/* ---- layout: the pipe spans the hero; on portrait screens it runs top to bottom ---- */
-let W = 1, H = 1;
-function layout() {
-  W = hero.clientWidth; H = hero.clientHeight;
-  renderer.setSize(W, H, false);
-  camera.aspect = W / H; camera.updateProjectionMatrix();
-  const hh = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z, hw = hh * camera.aspect;
-  const portrait = W / H < 0.9;
-  rig.rotation.z = portrait ? -Math.PI / 2.4 : 0;
-  rig.scale.setScalar(portrait ? (2 * hh) / 30 : (2 * hw) / 30);
-  rig.position.set(0, portrait ? 0 : -hh * 0.04, 0);
-  if (reduce) frame(performance.now());
-}
-
-/* ---- pointer ---- */
-const pointer = { x: -1e4, y: -1e4, nx: 0, ny: 0, active: false };
-hero.addEventListener('pointermove', e => {
-  const r = hero.getBoundingClientRect();
-  pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
-  pointer.nx = pointer.x / r.width - 0.5; pointer.ny = pointer.y / r.height - 0.5; pointer.active = true;
-});
-hero.addEventListener('pointerleave', () => { pointer.active = false; pointer.nx = pointer.ny = 0; });
-
-function flag(n, k, s = 1) {
-  if (n.flagged) return;
-  n.flagged = true;
-  n.target.copy(n.dir).multiplyScalar((0.5 + Math.random() * 0.7) * s);
-}
-
-const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), v = new THREE.Vector3(), tmp = new THREE.Color();
-const t0 = performance.now();
-const INTRO = 1.8, SWEEP = 6.5;
-let lastFlag = 0, lastT = 0, raf = 0, visible = true;
-if (reduce) for (let k = 0; k < 40; k++) { const n = nodes[(Math.random() * nodes.length) | 0]; flag(n); n.off.copy(n.target); }
-
-function frame(now) {
-  const t = Math.max(0, (now - t0) / 1000), dt = Math.max(0, Math.min(0.05, t - lastT)); lastT = t;
-  const grow = reduce ? 1 : Math.min(1, t / INTRO);
-  const growE = 1 - Math.pow(1 - grow, 3);
-
-  if (!reduce) {
-    tilt.rotation.x += ((pointer.ny * 0.35) - tilt.rotation.x) * 0.04;
-    tilt.rotation.y += ((pointer.nx * 0.45 + Math.sin(t * 0.25) * 0.06) - tilt.rotation.y) * 0.04;
-    tilt.position.y = Math.sin(t * 0.6) * 0.15;
-  }
-  scene.updateMatrixWorld();
-
-  if (!reduce && grow === 1 && t - lastFlag > 0.09) { lastFlag = t; const k = (Math.random() * nodes.length) | 0; flag(nodes[k], k); }
-
-  // eval ring travels the pipe
-  const us = reduce ? 0.55 : ((t % SWEEP) / SWEEP);
-  const show = grow === 1 && !reduce;
-  ring.visible = ringDisc.visible = show;
-  if (show) {
-    const p = curve.getPointAt(us), tan = curve.getTangentAt(us);
-    ring.position.copy(p); ringDisc.position.copy(p);
-    ring.quaternion.setFromUnitVectors(Z, tan); ringDisc.quaternion.copy(ring.quaternion);
-  }
-
-  let colorDirty = false;
-  nodes.forEach((n, k) => {
-    if (pointer.active && !reduce && grow === 1 && (k & 1) === 0) {
-      v.copy(n.pos).applyMatrix4(tilt.matrixWorld).project(camera);
-      if (Math.hypot((v.x + 1) / 2 * W - pointer.x, (1 - v.y) / 2 * H - pointer.y) < 40) flag(n, k, 1.3);
-    }
-    if (n.flagged && show && Math.abs(n.u - us) < 0.012) { n.flagged = false; n.inked = false; n.target.set(0, 0, 0); n.pop = 1; }
-    if (n.flagged && !n.inked) { n.inked = true; dots.setColorAt(k, BAD); colorDirty = true; }
-    if (!n.flagged && n.pop > 0) { n.pop = Math.max(0, n.pop - 0.02); dots.setColorAt(k, tmp.copy(BLUE).lerp(OK, n.pop)); colorDirty = true; }
-    if (!reduce) n.off.lerp(n.target, n.flagged ? 0.05 : 0.1);
-    n.pos.copy(n.home).add(n.off);
-    const on = n.u <= growE ? 1 : 0;
-    const size = on * (n.hoop ? 0.085 : 0.06) * (1 + 1.4 * n.pop) * (n.flagged ? 1.5 : 1);
-    m4.compose(n.pos, q, s3.setScalar(size)); dots.setMatrixAt(k, m4);
-  });
-  dots.instanceMatrix.needsUpdate = true;
-  if (colorDirty) dots.instanceColor.needsUpdate = true;
-
-  E.forEach(([a, b], k) => {
-    const A = nodes[a], B = nodes[b];
-    if (B.u > growE) { A.pos.toArray(edgePos, k * 6); A.pos.toArray(edgePos, k * 6 + 3); }
-    else { A.pos.toArray(edgePos, k * 6); B.pos.toArray(edgePos, k * 6 + 3); }
-  });
-  edgeGeo.attributes.position.needsUpdate = true;
-
-  packets.forEach((p, k) => {
-    if (!reduce) p.u += p.speed * dt;
-    if (p.u >= 1) { p.u = 0; p.j = (Math.random() * K) | 0; }
-    const f = Math.max(0, p.u) * (M - 1), i = Math.max(0, Math.min(M - 2, Math.floor(f)));
-    v.lerpVectors(at(i, p.j).pos, at(i + 1, p.j).pos, f - i);
-    m4.compose(v, q, s3.setScalar(p.u <= growE ? 0.07 : 0)); packMesh.setMatrixAt(k, m4);
-  });
-  packMesh.instanceMatrix.needsUpdate = true;
-
-  renderer.render(scene, camera);
-}
-
-function loop(now) { frame(now); raf = requestAnimationFrame(loop); }
-const start = () => { if (!raf && visible && !reduce) raf = requestAnimationFrame(loop); };
-const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-new ResizeObserver(layout).observe(hero);
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(hero);
-layout();
-frame(performance.now());
-document.documentElement.classList.add('gl-ready');
-start();
-</script>
+<script src="assets/site.js?v=31" defer></script>
+<script src="assets/demos.js?v=31" defer></script>
 </body>
 </html>

@@ -19,8 +19,8 @@
   /* Hero: the last line of the headline cycles, blurring out and back in */
   const rot = $('.hero .rot i');
   if (rot && !reduceMotion) {
-    const lines = ['its work.', 'its sources.', 'its evals.', 'its receipts.'];
-    const colors = ['var(--sun)', 'var(--mint)', 'var(--lavender)', 'var(--blue)'];
+    const lines = ['AI Engineer', 'Forward Deployed Engineer', 'Data Scientist'];
+    const colors = ['var(--sun)', 'var(--mint)', 'var(--lavender)'];
     let k = 0;
     setInterval(() => {
       if (document.hidden) return;
